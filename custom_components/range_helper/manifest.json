@@ -1,12 +1,13 @@
 {
   "domain": "range_helper",
   "name": "Range Helper",
-  "codeowners": ["@adromir"],
+  "codeowners": [
+    "@adromir"
+  ],
   "config_flow": true,
   "documentation": "https://github.com/adromir/ha-range-helper",
-  "issue_tracker": "https://github.com/adromir/ha-range-helper/issues",
   "integration_type": "helper",
   "iot_class": "calculated",
+  "issue_tracker": "https://github.com/adromir/ha-range-helper/issues",
   "version": "1.0.2"
 }
-
