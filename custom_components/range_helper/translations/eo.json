@@ -1,0 +1,82 @@
+{
+  "title": "Range Helper",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Range Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Krei Range Helper",
+        "description": "Kreu binaran sensilon, kiu kontrolas ĉu nombra ento estas ene aŭ ekster difinita intervalo, kun laŭvola histerezo kaj dinamikaj helplimoj.",
+        "data": {
+          "name": "Nomo",
+          "source_entity": "Nombra Celo-Entaĵo",
+          "match_mode": "Matĉa Reĝimo",
+          "min_value": "Minimuma Limo (Statika Valoro)",
+          "min_entity": "Minimuma Limo (de Ento)",
+          "max_value": "Maksimuma Limo (Statika Valoro)",
+          "max_entity": "Maksimuma Limo (de Ento)",
+          "inclusive": "Inkluzivaj Limoj (<= kaj >=)",
+          "hysteresis": "Histerezo / Brua Bufro",
+          "device_class": "Aparato Klaso",
+          "active_icon": "Aktiva piktogramo (laŭvola)",
+          "idle_icon": "Neaktiva piktogramo (laŭvola)"
+        },
+        "data_description": {
+          "source_entity": "Elektu numeran sentilon (ekz., temperaturo, humideco, potenco, baterio, lumigado) aŭ helpanton de enigo_numero.",
+          "min_entity": "Laŭvola: Ligu enig_numeron aŭ sensilon por dinamike alĝustigi la minimuman limon.",
+          "max_entity": "Laŭvola: Ligu enig_numeron aŭ sensilon por dinamike alĝustigi la maksimuman limon.",
+          "hysteresis": "Mortbenda bufro aldonita al limoj por malhelpi resalton kiam valoroj ŝvebas proksime de limoj."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Bonvolu doni nomon.",
+      "empty_source": "Bonvolu elekti nombran celan enton.",
+      "no_bounds_specified": "Bonvolu specifi almenaŭ unu barilon (minimuma aŭ maksimuma valoro aŭ ento).",
+      "min_greater_than_max": "La minimuma valoro ne povas esti pli granda ol la maksimuma valoro."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Agordi Range Helper",
+        "description": "Alĝustigu celan enton, limojn, matĉoreĝimon, histerezon aŭ kutimajn ikonojn.",
+        "data": {
+          "source_entity": "Nombra Celo-Entaĵo",
+          "match_mode": "Matĉa Reĝimo",
+          "min_value": "Minimuma Limo (Statika Valoro)",
+          "min_entity": "Minimuma Limo (de Ento)",
+          "max_value": "Maksimuma Limo (Statika Valoro)",
+          "max_entity": "Maksimuma Limo (de Ento)",
+          "inclusive": "Inkluzivaj Limoj (<= kaj >=)",
+          "hysteresis": "Histerezo / Brua Bufro",
+          "device_class": "Aparato Klaso",
+          "active_icon": "Aktiva piktogramo (laŭvola)",
+          "idle_icon": "Neaktiva piktogramo (laŭvola)"
+        },
+        "data_description": {
+          "min_entity": "Laŭvola: Ligu enig_numeron aŭ sensilon por dinamike alĝustigi la minimuman limon.",
+          "max_entity": "Laŭvola: Ligu enig_numeron aŭ sensilon por dinamike alĝustigi la maksimuman limon."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Bonvolu elekti nombran celan enton.",
+      "no_bounds_specified": "Bonvolu specifi almenaŭ unu barilon (minimuma aŭ maksimuma valoro aŭ ento).",
+      "min_greater_than_max": "La minimuma valoro ne povas esti pli granda ol la maksimuma valoro."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "Ene de Gamo (Min <= Valoro <= Maksimumo)",
+        "outside": "Ekster Intervalo (Valoro < Min aŭ Valoro > Maksimumo)"
+      }
+    }
+  }
+}

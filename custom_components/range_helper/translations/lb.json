@@ -1,0 +1,82 @@
+{
+  "title": "Range Helper",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Range Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Erstellt Range Helper",
+        "description": "Erstellt e binäre Sensor dee kontrolléiert ob eng numeresch Entitéit bannent oder ausserhalb vun engem definéierte Beräich ass, mat optionaler Hysteresis an dynamescher Helfergrenzen.",
+        "data": {
+          "name": "Numm",
+          "source_entity": "Numeresch Zil Entitéit",
+          "match_mode": "Match Modus",
+          "min_value": "Minimum Limit (Statesch Wäert)",
+          "min_entity": "Minimum Limit (vun Entitéit)",
+          "max_value": "Maximal Limit (Statesch Wäert)",
+          "max_entity": "Maximal Limit (vun Entitéit)",
+          "inclusive": "Inklusiv Grenzen (<= an >=)",
+          "hysteresis": "Hysteresis / Kaméidi Buffer",
+          "device_class": "Apparat Klass",
+          "active_icon": "Aktiv Ikon (optional)",
+          "idle_icon": "Idle Ikon (optional)"
+        },
+        "data_description": {
+          "source_entity": "Wielt en numeresche Sensor (zB Temperatur, Fiichtegkeet, Kraaft, Batterie, Beliichtung) oder Input_number Helper.",
+          "min_entity": "Optional: Link en input_number oder Sensor fir d'Mindestlimit dynamesch unzepassen.",
+          "max_entity": "Optional: Link en input_number oder Sensor fir déi maximal Limit dynamesch unzepassen.",
+          "hysteresis": "Deadband-Puffer op d'Grenzen bäigefüügt fir Bounen ze vermeiden wann Wäerter no Grenzen hoveren."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Gitt weg en Numm.",
+      "empty_source": "Wielt w.e.g. eng numeresch Zilentitéit.",
+      "no_bounds_specified": "Gitt w.e.g. op d'mannst eng gebonnen (Minimum oder maximal Wäert oder Entitéit).",
+      "min_greater_than_max": "De Minimum Wäert kann net méi wéi de Maximum Wäert ginn."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Range Helper konfiguréieren",
+        "description": "Passt Zilentitéit, Limiten, Matchmodus, Hysteresis oder personaliséiert Ikonen un.",
+        "data": {
+          "source_entity": "Numeresch Zil Entitéit",
+          "match_mode": "Match Modus",
+          "min_value": "Minimum Limit (Statesch Wäert)",
+          "min_entity": "Minimum Limit (vun Entitéit)",
+          "max_value": "Maximal Limit (Statesch Wäert)",
+          "max_entity": "Maximal Limit (vun Entitéit)",
+          "inclusive": "Inklusiv Grenzen (<= an >=)",
+          "hysteresis": "Hysteresis / Kaméidi Buffer",
+          "device_class": "Apparat Klass",
+          "active_icon": "Aktiv Ikon (optional)",
+          "idle_icon": "Idle Ikon (optional)"
+        },
+        "data_description": {
+          "min_entity": "Optional: Link en input_number oder Sensor fir d'Mindestlimit dynamesch unzepassen.",
+          "max_entity": "Optional: Link en input_number oder Sensor fir déi maximal Limit dynamesch unzepassen."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Wielt w.e.g. eng numeresch Zilentitéit.",
+      "no_bounds_specified": "Gitt w.e.g. op d'mannst eng gebonnen (Minimum oder maximal Wäert oder Entitéit).",
+      "min_greater_than_max": "De Minimum Wäert kann net méi wéi de Maximum Wäert ginn."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "Innere Range (Min <= Wäert <= Max)",
+        "outside": "Aussenberäich (Wäert < Min oder Wäert > Max)"
+      }
+    }
+  }
+}

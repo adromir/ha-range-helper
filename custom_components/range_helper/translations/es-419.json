@@ -1,0 +1,82 @@
+{
+  "title": "Ayudante de rango",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Ayudante de rango"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Crear ayudante de rango",
+        "description": "Cree un sensor binario que verifique si una entidad numérica está dentro o fuera de un rango definido, con histéresis opcional y límites auxiliares dinámicos.",
+        "data": {
+          "name": "Nombre",
+          "source_entity": "Entidad objetivo numérica",
+          "match_mode": "Modo de partido",
+          "min_value": "Límite mínimo (valor estático)",
+          "min_entity": "Límite mínimo (de la entidad)",
+          "max_value": "Límite máximo (valor estático)",
+          "max_entity": "Límite máximo (de la entidad)",
+          "inclusive": "Límites inclusivos (<= y >=)",
+          "hysteresis": "Histéresis/búfer de ruido",
+          "device_class": "Clase de dispositivo",
+          "active_icon": "Icono activo (opcional)",
+          "idle_icon": "Icono inactivo (opcional)"
+        },
+        "data_description": {
+          "source_entity": "Seleccione un sensor numérico (por ejemplo, temperatura, humedad, energía, batería, iluminancia) o el asistente input_number.",
+          "min_entity": "Opcional: vincule un número de entrada o un sensor para ajustar el límite mínimo dinámicamente.",
+          "max_entity": "Opcional: vincule un número de entrada o un sensor para ajustar el límite máximo dinámicamente.",
+          "hysteresis": "Búfer de banda muerta agregado a los límites para evitar rebotes cuando los valores se acercan a los límites."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Por favor proporcione un nombre.",
+      "empty_source": "Seleccione una entidad de destino numérica.",
+      "no_bounds_specified": "Especifique al menos un límite (valor o entidad mínimo o máximo).",
+      "min_greater_than_max": "El valor mínimo no puede ser mayor que el valor máximo."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configurar el asistente de rango",
+        "description": "Ajuste la entidad objetivo, los límites, el modo de coincidencia, la histéresis o los iconos personalizados.",
+        "data": {
+          "source_entity": "Entidad objetivo numérica",
+          "match_mode": "Modo de partido",
+          "min_value": "Límite mínimo (valor estático)",
+          "min_entity": "Límite mínimo (de la entidad)",
+          "max_value": "Límite máximo (valor estático)",
+          "max_entity": "Límite máximo (de la entidad)",
+          "inclusive": "Límites inclusivos (<= y >=)",
+          "hysteresis": "Histéresis/búfer de ruido",
+          "device_class": "Clase de dispositivo",
+          "active_icon": "Icono activo (opcional)",
+          "idle_icon": "Icono inactivo (opcional)"
+        },
+        "data_description": {
+          "min_entity": "Opcional: vincule un número de entrada o un sensor para ajustar el límite mínimo dinámicamente.",
+          "max_entity": "Opcional: vincule un número de entrada o un sensor para ajustar el límite máximo dinámicamente."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Seleccione una entidad de destino numérica.",
+      "no_bounds_specified": "Especifique al menos un límite (valor o entidad mínimo o máximo).",
+      "min_greater_than_max": "El valor mínimo no puede ser mayor que el valor máximo."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "Rango interior (Mín. <= Valor <= Máx.)",
+        "outside": "Fuera del rango (Valor < Mínimo o Valor > Máx)"
+      }
+    }
+  }
+}

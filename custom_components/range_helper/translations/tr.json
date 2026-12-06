@@ -1,0 +1,82 @@
+{
+  "title": "Menzil Yardımcısı",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Menzil Yardımcısı"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Aralık Yardımcısı Oluştur",
+        "description": "İsteğe bağlı gecikme ve dinamik yardımcı sınırlar ile sayısal bir varlığın tanımlanmış bir aralığın içinde mi yoksa dışında mı olduğunu kontrol eden bir ikili sensör oluşturun.",
+        "data": {
+          "name": "İsim",
+          "source_entity": "Sayısal Hedef Varlık",
+          "match_mode": "Maç Modu",
+          "min_value": "Minimum Limit (Statik Değer)",
+          "min_entity": "Minimum Limit (Varlıktan)",
+          "max_value": "Maksimum Limit (Statik Değer)",
+          "max_entity": "Maksimum Limit (Varlıktan)",
+          "inclusive": "Kapsayıcı Sınırlar (<= ve >=)",
+          "hysteresis": "Histerezis / Gürültü Tamponu",
+          "device_class": "Cihaz Sınıfı",
+          "active_icon": "Etkin Simge (isteğe bağlı)",
+          "idle_icon": "Boşta Simgesi (isteğe bağlı)"
+        },
+        "data_description": {
+          "source_entity": "Sayısal bir sensör (ör. sıcaklık, nem, güç, pil, aydınlatma) veya giriş_numarası yardımcısını seçin.",
+          "min_entity": "İsteğe bağlı: Minimum sınırı dinamik olarak ayarlamak için bir giriş numarası veya sensör bağlayın.",
+          "max_entity": "İsteğe bağlı: Maksimum sınırı dinamik olarak ayarlamak için bir giriş numarası veya sensör bağlayın.",
+          "hysteresis": "Değerler sınırlara yaklaştığında sıçramayı önlemek için sınırlara ölü bant arabelleği eklendi."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Lütfen bir ad girin.",
+      "empty_source": "Lütfen sayısal bir hedef varlık seçin.",
+      "no_bounds_specified": "Lütfen en az bir sınır belirtin (minimum veya maksimum değer veya varlık).",
+      "min_greater_than_max": "Minimum değer maksimum değerden büyük olamaz."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Aralık Yardımcısını Yapılandırma",
+        "description": "Hedef varlığı, sınırları, eşleşme modunu, gecikmeyi veya özel simgeleri ayarlayın.",
+        "data": {
+          "source_entity": "Sayısal Hedef Varlık",
+          "match_mode": "Maç Modu",
+          "min_value": "Minimum Limit (Statik Değer)",
+          "min_entity": "Minimum Limit (Varlıktan)",
+          "max_value": "Maksimum Limit (Statik Değer)",
+          "max_entity": "Maksimum Limit (Varlıktan)",
+          "inclusive": "Kapsayıcı Sınırlar (<= ve >=)",
+          "hysteresis": "Histerezis / Gürültü Tamponu",
+          "device_class": "Cihaz Sınıfı",
+          "active_icon": "Etkin Simge (isteğe bağlı)",
+          "idle_icon": "Boşta Simgesi (isteğe bağlı)"
+        },
+        "data_description": {
+          "min_entity": "İsteğe bağlı: Minimum sınırı dinamik olarak ayarlamak için bir giriş numarası veya sensör bağlayın.",
+          "max_entity": "İsteğe bağlı: Maksimum sınırı dinamik olarak ayarlamak için bir giriş numarası veya sensör bağlayın."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Lütfen sayısal bir hedef varlık seçin.",
+      "no_bounds_specified": "Lütfen en az bir sınır belirtin (minimum veya maksimum değer veya varlık).",
+      "min_greater_than_max": "Minimum değer maksimum değerden büyük olamaz."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "İç Aralık (Min <= Değer <= Maks)",
+        "outside": "Aralık Dışında (Değer < Min veya Değer > Maks)"
+      }
+    }
+  }
+}

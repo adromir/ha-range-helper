@@ -1,0 +1,82 @@
+{
+  "title": "Range Helper",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Range Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Búðu til Range Helper",
+        "description": "Búðu til tvíundarskynjara sem athugar hvort töluleg eining sé innan eða utan skilgreinds sviðs, með valfrjálsu hysteresis og kraftmiklum hjálparmörkum.",
+        "data": {
+          "name": "Nafn",
+          "source_entity": "Númeric Target Entity",
+          "match_mode": "Match Mode",
+          "min_value": "Lágmarksmörk (stöðugildi)",
+          "min_entity": "Lágmarksmörk (frá einingu)",
+          "max_value": "Hámarksmörk (stöðugildi)",
+          "max_entity": "Hámarksmörk (frá einingu)",
+          "inclusive": "Innifalið mörk (<= og >=)",
+          "hysteresis": "Hysteresis / Noise Buffer",
+          "device_class": "Tækjaflokkur",
+          "active_icon": "Virkt tákn (valfrjálst)",
+          "idle_icon": "Aðgerðartákn (valfrjálst)"
+        },
+        "data_description": {
+          "source_entity": "Veldu talnaskynjara (t.d. hitastig, rakastig, afl, rafhlöðu, lýsingu) eða input_number helper.",
+          "min_entity": "Valfrjálst: Tengdu input_number eða skynjara til að stilla lágmarksmörkin á virkan hátt.",
+          "max_entity": "Valfrjálst: Tengdu input_number eða skynjara til að stilla hámarksmörkin á virkan hátt.",
+          "hysteresis": "Dauðbandsbuffi bætt við mörk til að koma í veg fyrir að skoppar þegar gildi sveima nálægt mörkum."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Vinsamlegast gefðu upp nafn.",
+      "empty_source": "Vinsamlegast veldu tölulega markeiningu.",
+      "no_bounds_specified": "Vinsamlegast tilgreindu að minnsta kosti eina afmörkun (lágmarks- eða hámarksgildi eða eining).",
+      "min_greater_than_max": "Lágmarksgildið getur ekki verið hærra en hámarksgildið."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Stilla Range Helper",
+        "description": "Stilltu markeiningu, takmörk, samsvörunarham, hysteresis eða sérsniðin tákn.",
+        "data": {
+          "source_entity": "Númeric Target Entity",
+          "match_mode": "Match Mode",
+          "min_value": "Lágmarksmörk (stöðugildi)",
+          "min_entity": "Lágmarksmörk (frá einingu)",
+          "max_value": "Hámarksmörk (stöðugildi)",
+          "max_entity": "Hámarksmörk (frá einingu)",
+          "inclusive": "Innifalið mörk (<= og >=)",
+          "hysteresis": "Hysteresis / Noise Buffer",
+          "device_class": "Tækjaflokkur",
+          "active_icon": "Virkt tákn (valfrjálst)",
+          "idle_icon": "Aðgerðartákn (valfrjálst)"
+        },
+        "data_description": {
+          "min_entity": "Valfrjálst: Tengdu input_number eða skynjara til að stilla lágmarksmörkin á virkan hátt.",
+          "max_entity": "Valfrjálst: Tengdu input_number eða skynjara til að stilla hámarksmörkin á virkan hátt."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Vinsamlegast veldu tölulega markeiningu.",
+      "no_bounds_specified": "Vinsamlegast tilgreindu að minnsta kosti eina afmörkun (lágmarks- eða hámarksgildi eða eining).",
+      "min_greater_than_max": "Lágmarksgildið getur ekki verið hærra en hámarksgildið."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "Innan svið (lágmark <= gildi <= hámark)",
+        "outside": "Utan sviðs (gildi < Lágmark eða Gildi > Hámark)"
+      }
+    }
+  }
+}

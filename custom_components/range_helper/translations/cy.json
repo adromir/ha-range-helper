@@ -1,0 +1,82 @@
+{
+  "title": "Cynorthwyydd Ystod",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Cynorthwyydd Ystod"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Creu Cynorthwyydd Ystod",
+        "description": "Creu synhwyrydd deuaidd sy'n gwirio a yw endid rhifol y tu mewn neu'r tu allan i ystod ddiffiniedig, gyda hysteresis dewisol a ffiniau cynorthwyydd deinamig.",
+        "data": {
+          "name": "Enw",
+          "source_entity": "Endid Targed Rhifol",
+          "match_mode": "Modd Cyfateb",
+          "min_value": "Terfyn Isafswm (Gwerth Statig)",
+          "min_entity": "Isafswm Terfyn (o Endid)",
+          "max_value": "Terfyn Uchaf (Gwerth Statig)",
+          "max_entity": "Terfyn Uchaf (o Endity)",
+          "inclusive": "Terfynau Cynhwysol (<= a>=)",
+          "hysteresis": "Hysteresis / Clustogi Sŵn",
+          "device_class": "Dosbarth Dyfais",
+          "active_icon": "Eicon Gweithredol (dewisol)",
+          "idle_icon": "Eicon segur (dewisol)"
+        },
+        "data_description": {
+          "source_entity": "Dewiswch synhwyrydd rhifol (e.e., tymheredd, lleithder, pŵer, batri, golau) neu gynorthwyydd rhif mewnbwn.",
+          "min_entity": "Dewisol: Cysylltwch rif mewnbwn neu synhwyrydd i addasu'r terfyn isaf yn ddeinamig.",
+          "max_entity": "Dewisol: Cysylltwch rif mewnbwn neu synhwyrydd i addasu'r terfyn uchaf yn ddeinamig.",
+          "hysteresis": "Ychwanegwyd byffer band marw at derfynau i atal bownsio pan fydd gwerthoedd yn hofran yn agos at derfynau."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Rhowch enw.",
+      "empty_source": "Dewiswch endid targed rhifol.",
+      "no_bounds_specified": "Nodwch o leiaf un rhwymedig (isafswm neu uchafswm gwerth neu endid).",
+      "min_greater_than_max": "Ni all y gwerth lleiaf fod yn fwy na'r gwerth mwyaf."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ffurfweddu Cynorthwyydd Ystod",
+        "description": "Addasu endid targed, terfynau, modd paru, hysteresis, neu eiconau personol.",
+        "data": {
+          "source_entity": "Endid Targed Rhifol",
+          "match_mode": "Modd Cyfateb",
+          "min_value": "Terfyn Isafswm (Gwerth Statig)",
+          "min_entity": "Isafswm Terfyn (o Endid)",
+          "max_value": "Terfyn Uchaf (Gwerth Statig)",
+          "max_entity": "Terfyn Uchaf (o Endity)",
+          "inclusive": "Terfynau Cynhwysol (<= a>=)",
+          "hysteresis": "Hysteresis / Clustogi Sŵn",
+          "device_class": "Dosbarth Dyfais",
+          "active_icon": "Eicon Gweithredol (dewisol)",
+          "idle_icon": "Eicon segur (dewisol)"
+        },
+        "data_description": {
+          "min_entity": "Dewisol: Cysylltwch rif mewnbwn neu synhwyrydd i addasu'r terfyn isaf yn ddeinamig.",
+          "max_entity": "Dewisol: Cysylltwch rif mewnbwn neu synhwyrydd i addasu'r terfyn uchaf yn ddeinamig."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Dewiswch endid targed rhifol.",
+      "no_bounds_specified": "Nodwch o leiaf un rhwymedig (isafswm neu uchafswm gwerth neu endid).",
+      "min_greater_than_max": "Ni all y gwerth lleiaf fod yn fwy na'r gwerth mwyaf."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "Ystod Mewnol (Isafswm <= Gwerth <= Max)",
+        "outside": "Ystod Allanol (Gwerth < Isafswm neu Werth> Uchafswm)"
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "title": "Diapazona palīgs",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Diapazona palīgs"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Izveidojiet diapazona palīgu",
+        "description": "Izveidojiet bināro sensoru, kas pārbauda, vai skaitliskā entītija atrodas noteiktā diapazonā vai ārpus tā, izmantojot papildu histerēzi un dinamiskās palīgierobežas.",
+        "data": {
+          "name": "Vārds",
+          "source_entity": "Skaitliskā mērķa entītija",
+          "match_mode": "Match režīms",
+          "min_value": "Minimālais ierobežojums (statiskā vērtība)",
+          "min_entity": "Minimālais ierobežojums (no entītijas)",
+          "max_value": "Maksimālais ierobežojums (statiskā vērtība)",
+          "max_entity": "Maksimālais ierobežojums (no entītijas)",
+          "inclusive": "Iekļautas robežas (<= un >=)",
+          "hysteresis": "Histerēze / trokšņu buferis",
+          "device_class": "Ierīces klase",
+          "active_icon": "Aktīvā ikona (neobligāti)",
+          "idle_icon": "Dīkstāves ikona (neobligāti)"
+        },
+        "data_description": {
+          "source_entity": "Atlasiet ciparu sensoru (piem., temperatūras, mitruma, strāvas, akumulatora, apgaismojuma) vai ievades_skaitļa palīgu.",
+          "min_entity": "Neobligāti: saistiet ievades_numuru vai sensoru, lai dinamiski pielāgotu minimālo ierobežojumu.",
+          "max_entity": "Neobligāti: saistiet ievades_numuru vai sensoru, lai dinamiski pielāgotu maksimālo ierobežojumu.",
+          "hysteresis": "Robežām ir pievienots nedegjoslas buferis, lai novērstu atlēcienus, kad vērtības ir tuvu robežām."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Lūdzu, norādiet vārdu.",
+      "empty_source": "Lūdzu, atlasiet ciparu mērķa entītiju.",
+      "no_bounds_specified": "Lūdzu, norādiet vismaz vienu ierobežojumu (minimālo vai maksimālo vērtību vai entītiju).",
+      "min_greater_than_max": "Minimālā vērtība nevar būt lielāka par maksimālo vērtību."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfigurējiet diapazona palīgu",
+        "description": "Pielāgojiet mērķa entītiju, ierobežojumus, atbilstības režīmu, histerēzi vai pielāgotas ikonas.",
+        "data": {
+          "source_entity": "Skaitliskā mērķa entītija",
+          "match_mode": "Match režīms",
+          "min_value": "Minimālais ierobežojums (statiskā vērtība)",
+          "min_entity": "Minimālais ierobežojums (no entītijas)",
+          "max_value": "Maksimālais ierobežojums (statiskā vērtība)",
+          "max_entity": "Maksimālais ierobežojums (no entītijas)",
+          "inclusive": "Iekļautas robežas (<= un >=)",
+          "hysteresis": "Histerēze / trokšņu buferis",
+          "device_class": "Ierīces klase",
+          "active_icon": "Aktīvā ikona (neobligāti)",
+          "idle_icon": "Dīkstāves ikona (neobligāti)"
+        },
+        "data_description": {
+          "min_entity": "Neobligāti: saistiet ievades_numuru vai sensoru, lai dinamiski pielāgotu minimālo ierobežojumu.",
+          "max_entity": "Neobligāti: saistiet ievades_numuru vai sensoru, lai dinamiski pielāgotu maksimālo ierobežojumu."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Lūdzu, atlasiet ciparu mērķa entītiju.",
+      "no_bounds_specified": "Lūdzu, norādiet vismaz vienu ierobežojumu (minimālo vai maksimālo vērtību vai entītiju).",
+      "min_greater_than_max": "Minimālā vērtība nevar būt lielāka par maksimālo vērtību."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "Diapazona iekšpusē (min <= vērtība <= maks.)",
+        "outside": "Ārpus diapazona (vērtība < min vai vērtība > maks.)"
+      }
+    }
+  }
+}

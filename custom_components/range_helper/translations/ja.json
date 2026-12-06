@@ -1,0 +1,82 @@
+{
+  "title": "範囲ヘルパー",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "範囲ヘルパー"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "範囲ヘルパーの作成",
+        "description": "オプションのヒステリシスと動的ヘルパー境界を使用して、数値エンティティが定義された範囲の内側か外側かをチェックするバイナリ センサーを作成します。",
+        "data": {
+          "name": "名前",
+          "source_entity": "数値ターゲットエンティティ",
+          "match_mode": "マッチモード",
+          "min_value": "最小制限値 (静的値)",
+          "min_entity": "最小制限 (エンティティから)",
+          "max_value": "最大制限値 (静的値)",
+          "max_entity": "最大制限 (エンティティから)",
+          "inclusive": "包含境界 (<= および >=)",
+          "hysteresis": "ヒステリシス/ノイズバッファ",
+          "device_class": "デバイスクラス",
+          "active_icon": "アクティブなアイコン (オプション)",
+          "idle_icon": "アイドルアイコン (オプション)"
+        },
+        "data_description": {
+          "source_entity": "数値センサー (温度、湿度、電力、バッテリー、照度など) または input_number ヘルパーを選択します。",
+          "min_entity": "オプション: input_number またはセンサーをリンクして、最小制限を動的に調整します。",
+          "max_entity": "オプション: input_number またはセンサーをリンクして、最大制限を動的に調整します。",
+          "hysteresis": "値が限界近くにあるときのバウンスを防ぐために、デッドバンド バッファーが境界に追加されました。"
+        }
+      }
+    },
+    "error": {
+      "empty_name": "名前を入力してください。",
+      "empty_source": "数値ターゲット エンティティを選択してください。",
+      "no_bounds_specified": "少なくとも 1 つの境界 (最小値または最大値またはエンティティ) を指定してください。",
+      "min_greater_than_max": "最小値を最大値より大きくすることはできません。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "範囲ヘルパーの構成",
+        "description": "ターゲット エンティティ、制限、一致モード、ヒステリシス、またはカスタム アイコンを調整します。",
+        "data": {
+          "source_entity": "数値ターゲットエンティティ",
+          "match_mode": "マッチモード",
+          "min_value": "最小制限値 (静的値)",
+          "min_entity": "最小制限 (エンティティから)",
+          "max_value": "最大制限値 (静的値)",
+          "max_entity": "最大制限 (エンティティから)",
+          "inclusive": "包含境界 (<= および >=)",
+          "hysteresis": "ヒステリシス/ノイズバッファ",
+          "device_class": "デバイスクラス",
+          "active_icon": "アクティブなアイコン (オプション)",
+          "idle_icon": "アイドルアイコン (オプション)"
+        },
+        "data_description": {
+          "min_entity": "オプション: input_number またはセンサーをリンクして、最小制限を動的に調整します。",
+          "max_entity": "オプション: input_number またはセンサーをリンクして、最大制限を動的に調整します。"
+        }
+      }
+    },
+    "error": {
+      "empty_source": "数値ターゲット エンティティを選択してください。",
+      "no_bounds_specified": "少なくとも 1 つの境界 (最小値または最大値またはエンティティ) を指定してください。",
+      "min_greater_than_max": "最小値を最大値より大きくすることはできません。"
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "範囲内 (最小 <= 値 <= 最大)",
+        "outside": "範囲外 (値 < 最小または値 > 最大)"
+      }
+    }
+  }
+}

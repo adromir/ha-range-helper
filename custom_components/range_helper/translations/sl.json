@@ -1,0 +1,82 @@
+{
+  "title": "Range Helper",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Range Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ustvari Range Helper",
+        "description": "Ustvarite binarni senzor, ki preverja, ali je številska entiteta znotraj ali zunaj definiranega obsega, z neobvezno histerezo in dinamičnimi pomožnimi mejami.",
+        "data": {
+          "name": "Ime",
+          "source_entity": "Numerična ciljna entiteta",
+          "match_mode": "Način ujemanja",
+          "min_value": "Najmanjša omejitev (statična vrednost)",
+          "min_entity": "Najmanjša omejitev (od entitete)",
+          "max_value": "Največja omejitev (statična vrednost)",
+          "max_entity": "Največja omejitev (od entitete)",
+          "inclusive": "Vključujoče meje (<= in >=)",
+          "hysteresis": "Histereza/šumni pufer",
+          "device_class": "Razred naprave",
+          "active_icon": "Aktivna ikona (neobvezno)",
+          "idle_icon": "Ikona nedejavnosti (neobvezno)"
+        },
+        "data_description": {
+          "source_entity": "Izberite numerični senzor (npr. temperatura, vlažnost, moč, baterija, osvetljenost) ali pomočnik za vnos_števil.",
+          "min_entity": "Izbirno: Povežite input_number ali senzor za dinamično prilagajanje najnižje meje.",
+          "max_entity": "Izbirno: Povežite vhodno_število ali senzor za dinamično prilagoditev največje omejitve.",
+          "hysteresis": "Medpomnilnik mrtvega pasu je dodan mejam, da prepreči odboj, ko se vrednosti gibljejo blizu meja."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Navedite ime.",
+      "empty_source": "Izberite številsko ciljno entiteto.",
+      "no_bounds_specified": "Določite vsaj eno mejo (najmanjšo ali največjo vrednost ali entiteto).",
+      "min_greater_than_max": "Najmanjša vrednost ne more biti večja od največje vrednosti."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfigurirajte Range Helper",
+        "description": "Prilagodite ciljno entiteto, omejitve, način ujemanja, histerezo ali ikone po meri.",
+        "data": {
+          "source_entity": "Numerična ciljna entiteta",
+          "match_mode": "Način ujemanja",
+          "min_value": "Najmanjša omejitev (statična vrednost)",
+          "min_entity": "Najmanjša omejitev (od entitete)",
+          "max_value": "Največja omejitev (statična vrednost)",
+          "max_entity": "Največja omejitev (od entitete)",
+          "inclusive": "Vključujoče meje (<= in >=)",
+          "hysteresis": "Histereza/šumni pufer",
+          "device_class": "Razred naprave",
+          "active_icon": "Aktivna ikona (neobvezno)",
+          "idle_icon": "Ikona nedejavnosti (neobvezno)"
+        },
+        "data_description": {
+          "min_entity": "Izbirno: Povežite input_number ali senzor za dinamično prilagajanje najnižje meje.",
+          "max_entity": "Izbirno: Povežite vhodno_število ali senzor za dinamično prilagoditev največje omejitve."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Izberite številsko ciljno entiteto.",
+      "no_bounds_specified": "Določite vsaj eno mejo (najmanjšo ali največjo vrednost ali entiteto).",
+      "min_greater_than_max": "Najmanjša vrednost ne more biti večja od največje vrednosti."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "Notranji obseg (najmanjša <= vrednost <= največja)",
+        "outside": "Zunaj obsega (vrednost < min ali vrednost > maks.)"
+      }
+    }
+  }
+}

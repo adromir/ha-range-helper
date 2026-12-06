@@ -1,0 +1,82 @@
+{
+  "title": "Aiutante della gamma",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Aiutante della gamma"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Crea un assistente di intervallo",
+        "description": "Crea un sensore binario che controlla se un'entità numerica è all'interno o all'esterno di un intervallo definito, con isteresi opzionale e limiti dell'helper dinamico.",
+        "data": {
+          "name": "Nome",
+          "source_entity": "Entità target numerica",
+          "match_mode": "Modalità partita",
+          "min_value": "Limite minimo (valore statico)",
+          "min_entity": "Limite minimo (dall'entità)",
+          "max_value": "Limite massimo (valore statico)",
+          "max_entity": "Limite massimo (dall'entità)",
+          "inclusive": "Limiti inclusivi (<= e >=)",
+          "hysteresis": "Isteresi/Buffer rumore",
+          "device_class": "Classe del dispositivo",
+          "active_icon": "Icona attiva (facoltativa)",
+          "idle_icon": "Icona inattiva (opzionale)"
+        },
+        "data_description": {
+          "source_entity": "Seleziona un sensore numerico (ad esempio temperatura, umidità, alimentazione, batteria, illuminamento) o un helper input_number.",
+          "min_entity": "Facoltativo: collega un input_number o un sensore per regolare dinamicamente il limite minimo.",
+          "max_entity": "Facoltativo: collega un input_number o un sensore per regolare dinamicamente il limite massimo.",
+          "hysteresis": "Buffer della banda morta aggiunto ai limiti per evitare rimbalzi quando i valori si avvicinano ai limiti."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Si prega di fornire un nome.",
+      "empty_source": "Seleziona un'entità di destinazione numerica.",
+      "no_bounds_specified": "Specificare almeno un limite (valore o entità minimo o massimo).",
+      "min_greater_than_max": "Il valore minimo non può essere maggiore del valore massimo."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configura Range Helper",
+        "description": "Regola l'entità target, i limiti, la modalità di corrispondenza, l'isteresi o le icone personalizzate.",
+        "data": {
+          "source_entity": "Entità target numerica",
+          "match_mode": "Modalità partita",
+          "min_value": "Limite minimo (valore statico)",
+          "min_entity": "Limite minimo (dall'entità)",
+          "max_value": "Limite massimo (valore statico)",
+          "max_entity": "Limite massimo (dall'entità)",
+          "inclusive": "Limiti inclusivi (<= e >=)",
+          "hysteresis": "Isteresi/Buffer rumore",
+          "device_class": "Classe del dispositivo",
+          "active_icon": "Icona attiva (facoltativa)",
+          "idle_icon": "Icona inattiva (opzionale)"
+        },
+        "data_description": {
+          "min_entity": "Facoltativo: collega un input_number o un sensore per regolare dinamicamente il limite minimo.",
+          "max_entity": "Facoltativo: collega un input_number o un sensore per regolare dinamicamente il limite massimo."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Seleziona un'entità di destinazione numerica.",
+      "no_bounds_specified": "Specificare almeno un limite (valore o entità minimo o massimo).",
+      "min_greater_than_max": "Il valore minimo non può essere maggiore del valore massimo."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "Intervallo interno (Min <= Valore <= Max)",
+        "outside": "Fuori intervallo (Valore < Min o Valore > Max)"
+      }
+    }
+  }
+}

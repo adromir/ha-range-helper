@@ -1,0 +1,82 @@
+{
+  "title": "Ajudante de alcance",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Ajudante de alcance"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Criar ajudante de intervalo",
+        "description": "Crie um sensor binário que verifica se uma entidade numérica está dentro ou fora de um intervalo definido, com histerese opcional e limites auxiliares dinâmicos.",
+        "data": {
+          "name": "Nome",
+          "source_entity": "Entidade alvo numérica",
+          "match_mode": "Modo de partida",
+          "min_value": "Limite Mínimo (Valor Estático)",
+          "min_entity": "Limite Mínimo (da Entidade)",
+          "max_value": "Limite Máximo (Valor Estático)",
+          "max_entity": "Limite Máximo (da Entidade)",
+          "inclusive": "Limites inclusivos (<= e >=)",
+          "hysteresis": "Histerese/tampão de ruído",
+          "device_class": "Classe de dispositivo",
+          "active_icon": "Ícone ativo (opcional)",
+          "idle_icon": "Ícone inativo (opcional)"
+        },
+        "data_description": {
+          "source_entity": "Selecione um sensor numérico (por exemplo, temperatura, umidade, energia, bateria, iluminância) ou auxiliar input_number.",
+          "min_entity": "Opcional: Vincule um input_number ou sensor para ajustar o limite mínimo dinamicamente.",
+          "max_entity": "Opcional: Vincule um input_number ou sensor para ajustar o limite máximo dinamicamente.",
+          "hysteresis": "Buffer de banda morta adicionado aos limites para evitar saltos quando os valores pairam perto dos limites."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Forneça um nome.",
+      "empty_source": "Selecione uma entidade de destino numérica.",
+      "no_bounds_specified": "Especifique pelo menos um limite (valor ou entidade mínimo ou máximo).",
+      "min_greater_than_max": "O valor mínimo não pode ser maior que o valor máximo."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configurar auxiliar de intervalo",
+        "description": "Ajuste a entidade alvo, limites, modo de correspondência, histerese ou ícones personalizados.",
+        "data": {
+          "source_entity": "Entidade alvo numérica",
+          "match_mode": "Modo de partida",
+          "min_value": "Limite Mínimo (Valor Estático)",
+          "min_entity": "Limite Mínimo (da Entidade)",
+          "max_value": "Limite Máximo (Valor Estático)",
+          "max_entity": "Limite Máximo (da Entidade)",
+          "inclusive": "Limites inclusivos (<= e >=)",
+          "hysteresis": "Histerese/tampão de ruído",
+          "device_class": "Classe de dispositivo",
+          "active_icon": "Ícone ativo (opcional)",
+          "idle_icon": "Ícone inativo (opcional)"
+        },
+        "data_description": {
+          "min_entity": "Opcional: Vincule um input_number ou sensor para ajustar o limite mínimo dinamicamente.",
+          "max_entity": "Opcional: Vincule um input_number ou sensor para ajustar o limite máximo dinamicamente."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Selecione uma entidade de destino numérica.",
+      "no_bounds_specified": "Especifique pelo menos um limite (valor ou entidade mínimo ou máximo).",
+      "min_greater_than_max": "O valor mínimo não pode ser maior que o valor máximo."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "Dentro da faixa (Mín. <= Valor <= Máx.)",
+        "outside": "Fora da faixa (valor <mínimo ou valor>máx)"
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "title": "Range Helper",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Range Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Creați Range Helper",
+        "description": "Creați un senzor binar care verifică dacă o entitate numerică se află în interiorul sau în afara unui interval definit, cu histerezis opțional și limite dinamice de ajutor.",
+        "data": {
+          "name": "Nume",
+          "source_entity": "Entitate țintă numerică",
+          "match_mode": "Modul meci",
+          "min_value": "Limită minimă (valoare statică)",
+          "min_entity": "Limită minimă (de la entitate)",
+          "max_value": "Limită maximă (valoare statică)",
+          "max_entity": "Limită maximă (de la entitate)",
+          "inclusive": "Limite inclusive (<= și >=)",
+          "hysteresis": "Histerezis / Buffer de zgomot",
+          "device_class": "Clasa dispozitivului",
+          "active_icon": "Pictogramă activă (opțional)",
+          "idle_icon": "Pictogramă inactiv (opțional)"
+        },
+        "data_description": {
+          "source_entity": "Selectați un senzor numeric (de exemplu, temperatură, umiditate, putere, baterie, iluminare) sau ajutor de intrare_număr.",
+          "min_entity": "Opțional: conectați un input_number sau un senzor pentru a ajusta dinamic limita minimă.",
+          "max_entity": "Opțional: conectați un input_number sau un senzor pentru a ajusta dinamic limita maximă.",
+          "hysteresis": "Buffer de bandă moartă adăugat la limite pentru a preveni respingerea atunci când valorile se apropie de limite."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Vă rugăm să furnizați un nume.",
+      "empty_source": "Vă rugăm să selectați o entitate țintă numerică.",
+      "no_bounds_specified": "Vă rugăm să specificați cel puțin o limită (valoare sau entitate minimă sau maximă).",
+      "min_greater_than_max": "Valoarea minimă nu poate fi mai mare decât valoarea maximă."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configurați Range Helper",
+        "description": "Ajustați entitatea țintă, limitele, modul de potrivire, histerezisul sau pictogramele personalizate.",
+        "data": {
+          "source_entity": "Entitate țintă numerică",
+          "match_mode": "Modul meci",
+          "min_value": "Limită minimă (valoare statică)",
+          "min_entity": "Limită minimă (de la entitate)",
+          "max_value": "Limită maximă (valoare statică)",
+          "max_entity": "Limită maximă (de la entitate)",
+          "inclusive": "Limite inclusive (<= și >=)",
+          "hysteresis": "Histerezis / Buffer de zgomot",
+          "device_class": "Clasa dispozitivului",
+          "active_icon": "Pictogramă activă (opțional)",
+          "idle_icon": "Pictogramă inactiv (opțional)"
+        },
+        "data_description": {
+          "min_entity": "Opțional: conectați un input_number sau un senzor pentru a ajusta dinamic limita minimă.",
+          "max_entity": "Opțional: conectați un input_number sau un senzor pentru a ajusta dinamic limita maximă."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Vă rugăm să selectați o entitate țintă numerică.",
+      "no_bounds_specified": "Vă rugăm să specificați cel puțin o limită (valoare sau entitate minimă sau maximă).",
+      "min_greater_than_max": "Valoarea minimă nu poate fi mai mare decât valoarea maximă."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "În interiorul intervalului (Min <= Valoare <= Max)",
+        "outside": "În afara intervalului (Valoare < Min sau Valoare > Max)"
+      }
+    }
+  }
+}

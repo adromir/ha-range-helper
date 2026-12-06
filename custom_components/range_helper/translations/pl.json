@@ -1,0 +1,82 @@
+{
+  "title": "Pomocnik zasięgu",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Pomocnik zasięgu"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Utwórz pomocnika zakresu",
+        "description": "Utwórz czujnik binarny, który sprawdza, czy jednostka liczbowa mieści się w zdefiniowanym zakresie, czy poza nim, z opcjonalną histerezą i dynamicznymi granicami pomocniczymi.",
+        "data": {
+          "name": "Imię",
+          "source_entity": "Numeryczna jednostka docelowa",
+          "match_mode": "Tryb dopasowania",
+          "min_value": "Minimalny limit (wartość statyczna)",
+          "min_entity": "Limit minimalny (od podmiotu)",
+          "max_value": "Maksymalny limit (wartość statyczna)",
+          "max_entity": "Maksymalny limit (od podmiotu)",
+          "inclusive": "Granice włączające (<= i >=)",
+          "hysteresis": "Histereza/bufor szumu",
+          "device_class": "Klasa urządzenia",
+          "active_icon": "Aktywna ikona (opcjonalnie)",
+          "idle_icon": "Ikona bezczynności (opcjonalnie)"
+        },
+        "data_description": {
+          "source_entity": "Wybierz czujnik numeryczny (np. temperatura, wilgotność, moc, bateria, natężenie oświetlenia) lub pomocnik input_number.",
+          "min_entity": "Opcjonalnie: Połącz numer wejścia lub czujnik, aby dynamicznie dostosować minimalny limit.",
+          "max_entity": "Opcjonalnie: Połącz numer wejścia lub czujnik, aby dynamicznie dostosować maksymalny limit.",
+          "hysteresis": "Bufor pasma nieczułości dodany do granic, aby zapobiec odbijaniu się, gdy wartości oscylują w pobliżu limitów."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Proszę podać nazwę.",
+      "empty_source": "Wybierz liczbową jednostkę docelową.",
+      "no_bounds_specified": "Proszę określić co najmniej jedną granicę (wartość minimalna lub maksymalna lub jednostka).",
+      "min_greater_than_max": "Wartość minimalna nie może być większa niż wartość maksymalna."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Skonfiguruj pomocnika zakresu",
+        "description": "Dostosuj obiekt docelowy, limity, tryb dopasowania, histerezę lub niestandardowe ikony.",
+        "data": {
+          "source_entity": "Numeryczna jednostka docelowa",
+          "match_mode": "Tryb dopasowania",
+          "min_value": "Minimalny limit (wartość statyczna)",
+          "min_entity": "Limit minimalny (od podmiotu)",
+          "max_value": "Maksymalny limit (wartość statyczna)",
+          "max_entity": "Maksymalny limit (od podmiotu)",
+          "inclusive": "Granice włączające (<= i >=)",
+          "hysteresis": "Histereza/bufor szumu",
+          "device_class": "Klasa urządzenia",
+          "active_icon": "Aktywna ikona (opcjonalnie)",
+          "idle_icon": "Ikona bezczynności (opcjonalnie)"
+        },
+        "data_description": {
+          "min_entity": "Opcjonalnie: Połącz numer wejścia lub czujnik, aby dynamicznie dostosować minimalny limit.",
+          "max_entity": "Opcjonalnie: Połącz numer wejścia lub czujnik, aby dynamicznie dostosować maksymalny limit."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Wybierz liczbową jednostkę docelową.",
+      "no_bounds_specified": "Proszę określić co najmniej jedną granicę (wartość minimalna lub maksymalna lub jednostka).",
+      "min_greater_than_max": "Wartość minimalna nie może być większa niż wartość maksymalna."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "Wewnątrz zakresu (Min <= Wartość <= Maks.)",
+        "outside": "Poza zakresem (Wartość < Min. lub Wartość > Maks.)"
+      }
+    }
+  }
+}

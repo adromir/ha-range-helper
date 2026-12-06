@@ -1,0 +1,82 @@
+{
+  "title": "Vahemaa abimees",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Vahemaa abimees"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Looge Range Helper",
+        "description": "Looge binaarne andur, mis kontrollib, kas numbriline olem asub määratletud vahemikus või väljaspool seda, koos valikulise hüstereesi ja dünaamiliste abipiiridega.",
+        "data": {
+          "name": "Nimi",
+          "source_entity": "Numbriline sihtüksus",
+          "match_mode": "Match Mode",
+          "min_value": "Miinimumpiir (staatiline väärtus)",
+          "min_entity": "Minimaalne limiit (olemilt)",
+          "max_value": "Maksimaalne piir (staatiline väärtus)",
+          "max_entity": "Maksimaalne limiit (olemilt)",
+          "inclusive": "Kaasa arvatud piirid (<= ja >=)",
+          "hysteresis": "Hüsterees/mürapuhver",
+          "device_class": "Seadme klass",
+          "active_icon": "Aktiivne ikoon (valikuline)",
+          "idle_icon": "Jõudeoleku ikoon (valikuline)"
+        },
+        "data_description": {
+          "source_entity": "Valige numbriandur (nt temperatuur, niiskus, toide, aku, valgustus) või sisendi_numbri abimees.",
+          "min_entity": "Valikuline: minimaalse piirangu dünaamiliseks reguleerimiseks linkige sisendi_number või andur.",
+          "max_entity": "Valikuline: maksimaalse piirangu dünaamiliseks reguleerimiseks linkige sisendi_number või andur.",
+          "hysteresis": "Piiridele on lisatud surnud ribapuhver, et vältida põrkumist, kui väärtused hõljuvad piiride lähedal."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Sisestage nimi.",
+      "empty_source": "Valige numbriline sihtmärk.",
+      "no_bounds_specified": "Määrake vähemalt üks piir (minimaalne või maksimaalne väärtus või olem).",
+      "min_greater_than_max": "Minimaalne väärtus ei tohi olla suurem kui maksimaalne väärtus."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Range Helperi konfigureerimine",
+        "description": "Kohandage sihtolemit, piiranguid, vasterežiimi, hüstereesi või kohandatud ikoone.",
+        "data": {
+          "source_entity": "Numbriline sihtüksus",
+          "match_mode": "Match Mode",
+          "min_value": "Miinimumpiir (staatiline väärtus)",
+          "min_entity": "Minimaalne limiit (olemilt)",
+          "max_value": "Maksimaalne piir (staatiline väärtus)",
+          "max_entity": "Maksimaalne limiit (olemilt)",
+          "inclusive": "Kaasa arvatud piirid (<= ja >=)",
+          "hysteresis": "Hüsterees/mürapuhver",
+          "device_class": "Seadme klass",
+          "active_icon": "Aktiivne ikoon (valikuline)",
+          "idle_icon": "Jõudeoleku ikoon (valikuline)"
+        },
+        "data_description": {
+          "min_entity": "Valikuline: minimaalse piirangu dünaamiliseks reguleerimiseks linkige sisendi_number või andur.",
+          "max_entity": "Valikuline: maksimaalse piirangu dünaamiliseks reguleerimiseks linkige sisendi_number või andur."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Valige numbriline sihtmärk.",
+      "no_bounds_specified": "Määrake vähemalt üks piir (minimaalne või maksimaalne väärtus või olem).",
+      "min_greater_than_max": "Minimaalne väärtus ei tohi olla suurem kui maksimaalne väärtus."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "Vahemiku sees (min <= väärtus <= maks)",
+        "outside": "Väljaspool vahemikku (väärtus < min või väärtus > maks)"
+      }
+    }
+  }
+}

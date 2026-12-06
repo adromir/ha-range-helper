@@ -1,0 +1,82 @@
+{
+  "title": "Range Helper",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Range Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Skapa Range Helper",
+        "description": "Skapa en binär sensor som kontrollerar om en numerisk enhet är inom eller utanför ett definierat område, med valfri hysteres och dynamiska hjälpgränser.",
+        "data": {
+          "name": "Namn",
+          "source_entity": "Numerisk målenhet",
+          "match_mode": "Matchläge",
+          "min_value": "Minimigräns (statiskt värde)",
+          "min_entity": "Minimigräns (från enhet)",
+          "max_value": "Maximal gräns (statiskt värde)",
+          "max_entity": "Maxgräns (från enhet)",
+          "inclusive": "Inkluderande gränser (<= och >=)",
+          "hysteresis": "Hysteres / Noise Buffer",
+          "device_class": "Enhetsklass",
+          "active_icon": "Aktiv ikon (valfritt)",
+          "idle_icon": "Idle-ikon (valfritt)"
+        },
+        "data_description": {
+          "source_entity": "Välj en numerisk sensor (t.ex. temperatur, luftfuktighet, effekt, batteri, belysningsstyrka) eller input_number-hjälpare.",
+          "min_entity": "Valfritt: Länka ett input_number eller sensor för att justera minimigränsen dynamiskt.",
+          "max_entity": "Valfritt: Länka ett input_number eller sensor för att justera maxgränsen dynamiskt.",
+          "hysteresis": "Dödbandsbuffert läggs till gränserna för att förhindra studsning när värden svävar nära gränserna."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Ange ett namn.",
+      "empty_source": "Välj en numerisk målenhet.",
+      "no_bounds_specified": "Ange minst en gräns (minsta eller högsta värde eller enhet).",
+      "min_greater_than_max": "Minsta värdet kan inte vara större än maxvärdet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfigurera Range Helper",
+        "description": "Justera målenhet, gränser, matchningsläge, hysteres eller anpassade ikoner.",
+        "data": {
+          "source_entity": "Numerisk målenhet",
+          "match_mode": "Matchläge",
+          "min_value": "Minimigräns (statiskt värde)",
+          "min_entity": "Minimigräns (från enhet)",
+          "max_value": "Maximal gräns (statiskt värde)",
+          "max_entity": "Maxgräns (från enhet)",
+          "inclusive": "Inkluderande gränser (<= och >=)",
+          "hysteresis": "Hysteres / Noise Buffer",
+          "device_class": "Enhetsklass",
+          "active_icon": "Aktiv ikon (valfritt)",
+          "idle_icon": "Idle-ikon (valfritt)"
+        },
+        "data_description": {
+          "min_entity": "Valfritt: Länka ett input_number eller sensor för att justera minimigränsen dynamiskt.",
+          "max_entity": "Valfritt: Länka ett input_number eller sensor för att justera maxgränsen dynamiskt."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Välj en numerisk målenhet.",
+      "no_bounds_specified": "Ange minst en gräns (minsta eller högsta värde eller enhet).",
+      "min_greater_than_max": "Minsta värdet kan inte vara större än maxvärdet."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "Inom intervallet (Min <= Värde <= Max)",
+        "outside": "Utanför intervall (Värde < Min eller Värde > Max)"
+      }
+    }
+  }
+}

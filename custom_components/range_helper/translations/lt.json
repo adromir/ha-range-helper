@@ -1,0 +1,82 @@
+{
+  "title": "Range Helper",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Range Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sukurkite diapazono pagalbininką",
+        "description": "Sukurkite dvejetainį jutiklį, kuris tikrina, ar skaitmeninis objektas yra apibrėžtame diapazone ar už jo ribų, su pasirenkama histereze ir dinaminėmis pagalbinėmis ribomis.",
+        "data": {
+          "name": "Vardas",
+          "source_entity": "Skaitinis tikslinis objektas",
+          "match_mode": "Rungtynių režimas",
+          "min_value": "Minimali riba (statinė reikšmė)",
+          "min_entity": "Minimalus limitas (iš subjekto)",
+          "max_value": "Didžiausia riba (statinė vertė)",
+          "max_entity": "Didžiausia riba (iš subjekto)",
+          "inclusive": "Įskaičiuotos ribos (<= ir >=)",
+          "hysteresis": "Histerezė / triukšmo buferis",
+          "device_class": "Įrenginio klasė",
+          "active_icon": "Aktyvi piktograma (pasirenkama)",
+          "idle_icon": "Tuščiosios eigos piktograma (pasirenkama)"
+        },
+        "data_description": {
+          "source_entity": "Pasirinkite skaitmeninį jutiklį (pvz., temperatūros, drėgmės, galios, akumuliatoriaus, apšvietimo) arba įvesties_numerio pagalbinę priemonę.",
+          "min_entity": "Pasirenkama: susiekite įvesties_numerį arba jutiklį, kad galėtumėte dinamiškai koreguoti mažiausią ribą.",
+          "max_entity": "Pasirenkama: susiekite įvesties_numerį arba jutiklį, kad galėtumėte dinamiškai koreguoti didžiausią ribą.",
+          "hysteresis": "Negyvos juostos buferis pridėtas prie ribų, kad būtų išvengta atšokimo, kai reikšmės svyruoja netoli ribų."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Pateikite vardą.",
+      "empty_source": "Pasirinkite skaitinį tikslinį objektą.",
+      "no_bounds_specified": "Nurodykite bent vieną ribą (minimalią arba didžiausią vertę arba objektą).",
+      "min_greater_than_max": "Mažiausia vertė negali būti didesnė už didžiausią."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfigūruokite diapazono pagalbininką",
+        "description": "Koreguokite tikslinį objektą, ribas, atitikties režimą, histerezę arba pasirinktines piktogramas.",
+        "data": {
+          "source_entity": "Skaitinis tikslinis objektas",
+          "match_mode": "Rungtynių režimas",
+          "min_value": "Minimali riba (statinė reikšmė)",
+          "min_entity": "Minimalus limitas (iš subjekto)",
+          "max_value": "Didžiausia riba (statinė vertė)",
+          "max_entity": "Didžiausia riba (iš subjekto)",
+          "inclusive": "Įskaičiuotos ribos (<= ir >=)",
+          "hysteresis": "Histerezė / triukšmo buferis",
+          "device_class": "Įrenginio klasė",
+          "active_icon": "Aktyvi piktograma (pasirenkama)",
+          "idle_icon": "Tuščiosios eigos piktograma (pasirenkama)"
+        },
+        "data_description": {
+          "min_entity": "Pasirenkama: susiekite įvesties_numerį arba jutiklį, kad galėtumėte dinamiškai koreguoti mažiausią ribą.",
+          "max_entity": "Pasirenkama: susiekite įvesties_numerį arba jutiklį, kad galėtumėte dinamiškai koreguoti didžiausią ribą."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Pasirinkite skaitinį tikslinį objektą.",
+      "no_bounds_specified": "Nurodykite bent vieną ribą (minimalią arba didžiausią vertę arba objektą).",
+      "min_greater_than_max": "Mažiausia vertė negali būti didesnė už didžiausią."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "Vidinis diapazonas (min <= vertė <= maks.)",
+        "outside": "Už diapazono ribų (vertė < min arba vertė > maks.)"
+      }
+    }
+  }
+}

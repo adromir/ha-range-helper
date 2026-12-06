@@ -1,0 +1,82 @@
+{
+  "title": "범위 도우미",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "범위 도우미"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "범위 도우미 만들기",
+        "description": "선택적 히스테리시스 및 동적 도우미 경계를 사용하여 숫자 엔터티가 정의된 범위 내부에 있는지 외부에 있는지 확인하는 이진 센서를 만듭니다.",
+        "data": {
+          "name": "이름",
+          "source_entity": "숫자 대상 엔터티",
+          "match_mode": "매치 모드",
+          "min_value": "최소 한도(정적 값)",
+          "min_entity": "최소 한도(엔티티 기준)",
+          "max_value": "최대 한도(정적 값)",
+          "max_entity": "최대 한도(엔티티 기준)",
+          "inclusive": "포함 범위(<= 및 >=)",
+          "hysteresis": "히스테리시스/노이즈 버퍼",
+          "device_class": "장치 클래스",
+          "active_icon": "활성 아이콘(선택 사항)",
+          "idle_icon": "유휴 아이콘(선택 사항)"
+        },
+        "data_description": {
+          "source_entity": "숫자 센서(예: 온도, 습도, 전력, 배터리, 조도) 또는 input_number 도우미를 선택합니다.",
+          "min_entity": "선택 사항: input_number 또는 센서를 연결하여 최소 한도를 동적으로 조정합니다.",
+          "max_entity": "선택 사항: 최대 한도를 동적으로 조정하려면 input_number 또는 센서를 연결하세요.",
+          "hysteresis": "값이 한계 근처에 있을 때 튀는 것을 방지하기 위해 데드밴드 버퍼가 경계에 추가되었습니다."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "이름을 입력하세요.",
+      "empty_source": "숫자 대상 개체를 선택하세요.",
+      "no_bounds_specified": "한도(최소값, 최대값 또는 항목)를 하나 이상 지정하세요.",
+      "min_greater_than_max": "최소값은 최대값보다 클 수 없습니다."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "범위 도우미 구성",
+        "description": "대상 엔터티, 제한, 일치 모드, 히스테리시스 또는 사용자 정의 아이콘을 조정합니다.",
+        "data": {
+          "source_entity": "숫자 대상 엔터티",
+          "match_mode": "매치 모드",
+          "min_value": "최소 한도(정적 값)",
+          "min_entity": "최소 한도(엔티티 기준)",
+          "max_value": "최대 한도(정적 값)",
+          "max_entity": "최대 한도(엔티티 기준)",
+          "inclusive": "포함 범위(<= 및 >=)",
+          "hysteresis": "히스테리시스/노이즈 버퍼",
+          "device_class": "장치 클래스",
+          "active_icon": "활성 아이콘(선택 사항)",
+          "idle_icon": "유휴 아이콘(선택 사항)"
+        },
+        "data_description": {
+          "min_entity": "선택 사항: input_number 또는 센서를 연결하여 최소 한도를 동적으로 조정합니다.",
+          "max_entity": "선택 사항: 최대 한도를 동적으로 조정하려면 input_number 또는 센서를 연결하세요."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "숫자 대상 개체를 선택하세요.",
+      "no_bounds_specified": "한도(최소값, 최대값 또는 항목)를 하나 이상 지정하세요.",
+      "min_greater_than_max": "최소값은 최대값보다 클 수 없습니다."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "범위 내부(최소 <= 값 <= 최대)",
+        "outside": "범위 외부(값 < 최소값 또는 값 > 최대값)"
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "title": "Auxiliar de rang",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Auxiliar de rang"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Crea un ajudant de rang",
+        "description": "Creeu un sensor binari que comprovi si una entitat numèrica es troba dins o fora d'un rang definit, amb histèresi opcional i límits d'ajuda dinàmics.",
+        "data": {
+          "name": "Nom",
+          "source_entity": "Entitat objectiu numèrica",
+          "match_mode": "Mode de partit",
+          "min_value": "Límit mínim (valor estàtic)",
+          "min_entity": "Límit mínim (de l'entitat)",
+          "max_value": "Límit màxim (valor estàtic)",
+          "max_entity": "Límit màxim (de l'entitat)",
+          "inclusive": "Límits inclusius (<= i >=)",
+          "hysteresis": "Histèresi / Buffer de soroll",
+          "device_class": "Classe de dispositiu",
+          "active_icon": "Icona activa (opcional)",
+          "idle_icon": "Icona d'inactivitat (opcional)"
+        },
+        "data_description": {
+          "source_entity": "Seleccioneu un sensor numèric (p. ex., temperatura, humitat, potència, bateria, il·luminació) o l'ajudant d'entrada_número.",
+          "min_entity": "Opcional: Enllaceu un input_number o un sensor per ajustar el límit mínim dinàmicament.",
+          "max_entity": "Opcional: Enllaceu un input_number o un sensor per ajustar el límit màxim de manera dinàmica.",
+          "hysteresis": "S'ha afegit una memòria intermèdia de banda morta als límits per evitar que es rebotin quan els valors se situen prop dels límits."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Si us plau, proporcioneu un nom.",
+      "empty_source": "Seleccioneu una entitat de destinació numèrica.",
+      "no_bounds_specified": "Especifiqueu almenys un límit (valor o entitat mínim o màxim).",
+      "min_greater_than_max": "El valor mínim no pot ser superior al valor màxim."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configura l'ajudant de rang",
+        "description": "Ajusteu l'entitat objectiu, els límits, el mode de concordança, la histèresi o les icones personalitzades.",
+        "data": {
+          "source_entity": "Entitat objectiu numèrica",
+          "match_mode": "Mode de partit",
+          "min_value": "Límit mínim (valor estàtic)",
+          "min_entity": "Límit mínim (de l'entitat)",
+          "max_value": "Límit màxim (valor estàtic)",
+          "max_entity": "Límit màxim (de l'entitat)",
+          "inclusive": "Límits inclusius (<= i >=)",
+          "hysteresis": "Histèresi / Buffer de soroll",
+          "device_class": "Classe de dispositiu",
+          "active_icon": "Icona activa (opcional)",
+          "idle_icon": "Icona d'inactivitat (opcional)"
+        },
+        "data_description": {
+          "min_entity": "Opcional: Enllaceu un input_number o un sensor per ajustar el límit mínim dinàmicament.",
+          "max_entity": "Opcional: Enllaceu un input_number o un sensor per ajustar el límit màxim de manera dinàmica."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Seleccioneu una entitat de destinació numèrica.",
+      "no_bounds_specified": "Especifiqueu almenys un límit (valor o entitat mínim o màxim).",
+      "min_greater_than_max": "El valor mínim no pot ser superior al valor màxim."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "Dins del rang (mínim <= valor <= màxim)",
+        "outside": "Fora de l'interval (Valor < Mínim o Valor > Màxim)"
+      }
+    }
+  }
+}

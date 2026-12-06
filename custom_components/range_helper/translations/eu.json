@@ -1,0 +1,82 @@
+{
+  "title": "Sorta Laguntzailea",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Sorta Laguntzailea"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sortu Range Helper",
+        "description": "Sortu sentsore bitar bat, zenbakizko entitate bat zehaztutako barruti baten barruan edo kanpoan dagoen egiaztatzen duena, aukerako histeresiarekin eta laguntzaile-mug dinamikoekin.",
+        "data": {
+          "name": "Izena",
+          "source_entity": "Zenbakizko xede-entitatea",
+          "match_mode": "Partidu modua",
+          "min_value": "Gutxieneko muga (balio estatikoa)",
+          "min_entity": "Gutxieneko muga (Entitatetik)",
+          "max_value": "Gehienezko muga (balio estatikoa)",
+          "max_entity": "Gehienezko muga (Entitatearena)",
+          "inclusive": "Muga inklusiboak (<= eta >=)",
+          "hysteresis": "Histeresia / Zarata Buffer",
+          "device_class": "Gailu Klasea",
+          "active_icon": "Ikono aktiboa (aukerakoa)",
+          "idle_icon": "Ikono inaktiboa (aukerakoa)"
+        },
+        "data_description": {
+          "source_entity": "Hautatu zenbakizko sentsore bat (adibidez, tenperatura, hezetasuna, potentzia, bateria, argiztapena) edo input_number laguntzailea.",
+          "min_entity": "Aukerakoa: lotu sarrera_zenbaki bat edo sentsore bat gutxieneko muga dinamikoki doitzeko.",
+          "max_entity": "Aukerakoa: Lotu sarrera_zenbakia edo sentsore bat gehienezko muga dinamikoki doitzeko.",
+          "hysteresis": "Deadband buffer mugetara gehitu da balioak mugetatik gertu daudenean erreboteak saihesteko."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Mesedez, eman izena.",
+      "empty_source": "Mesedez, hautatu zenbakizko xede-entitate bat.",
+      "no_bounds_specified": "Mesedez, zehaztu gutxienez muga bat (gutxieneko edo gehienezko balioa edo entitatea).",
+      "min_greater_than_max": "Gutxieneko balioa ezin da izan gehienezko balioa baino."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfiguratu Range Helper",
+        "description": "Doitu xede-entitatea, mugak, bat-etortze-modua, histeresia edo ikono pertsonalizatuak.",
+        "data": {
+          "source_entity": "Zenbakizko xede-entitatea",
+          "match_mode": "Partidu modua",
+          "min_value": "Gutxieneko muga (balio estatikoa)",
+          "min_entity": "Gutxieneko muga (Entitatetik)",
+          "max_value": "Gehienezko muga (balio estatikoa)",
+          "max_entity": "Gehienezko muga (Entitatearena)",
+          "inclusive": "Muga inklusiboak (<= eta >=)",
+          "hysteresis": "Histeresia / Zarata Buffer",
+          "device_class": "Gailu Klasea",
+          "active_icon": "Ikono aktiboa (aukerakoa)",
+          "idle_icon": "Ikono inaktiboa (aukerakoa)"
+        },
+        "data_description": {
+          "min_entity": "Aukerakoa: lotu sarrera_zenbaki bat edo sentsore bat gutxieneko muga dinamikoki doitzeko.",
+          "max_entity": "Aukerakoa: Lotu sarrera_zenbakia edo sentsore bat gehienezko muga dinamikoki doitzeko."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Mesedez, hautatu zenbakizko xede-entitate bat.",
+      "no_bounds_specified": "Mesedez, zehaztu gutxienez muga bat (gutxieneko edo gehienezko balioa edo entitatea).",
+      "min_greater_than_max": "Gutxieneko balioa ezin da izan gehienezko balioa baino."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "Barrutiaren barnean (Min <= Balioa <= Gehienez)",
+        "outside": "Tartetik kanpo (Balioa < Min edo Balio > Gehienezko)"
+      }
+    }
+  }
+}

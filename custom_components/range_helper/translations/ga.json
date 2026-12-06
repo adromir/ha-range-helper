@@ -1,0 +1,82 @@
+{
+  "title": "Cúntóir Raon",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Cúntóir Raon"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Cruthaigh Range Helper",
+        "description": "Cruthaigh braiteoir dénártha a sheiceálann an bhfuil aonán uimhriúil laistigh nó lasmuigh de raon sainithe, le hysteresis roghnach agus teorainneacha cúntóra dinimiciúla.",
+        "data": {
+          "name": "Ainm",
+          "source_entity": "Aonán Sprice Uimhriúil",
+          "match_mode": "Mód Meaitseála",
+          "min_value": "Íosteorainn (Luach Statach)",
+          "min_entity": "Íosteorainn (ón Aonán)",
+          "max_value": "Uasteorainn (Luach Statach)",
+          "max_entity": "Uasteorainn (ó Aonán)",
+          "inclusive": "Teorainneacha Uilechuimsitheacha (<= agus >=)",
+          "hysteresis": "Hysteresis / Maolán Torainn",
+          "device_class": "Aicme Gléas",
+          "active_icon": "Deilbhín Gníomhach (roghnach)",
+          "idle_icon": "Deilbhín Díomhaoin (roghnach)"
+        },
+        "data_description": {
+          "source_entity": "Roghnaigh braiteoir uimhriúil (m.sh., teocht, bogthaise, cumhacht, cadhnra, soilsiú) nó cúntóir ionchuir_uimhir.",
+          "min_entity": "Roghnach: Nasc uimhir ionchuir nó braiteoir chun an teorainn íosta a choigeartú go dinimiciúil.",
+          "max_entity": "Roghnach: Nasc uimhir ionchuir nó braiteoir chun an uasteorainn a choigeartú go dinimiciúil.",
+          "hysteresis": "Maolán deadband curtha leis na teorainneacha chun preabadh a chosc nuair a ainlíonn luachanna gar do theorainneacha."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Tabhair ainm le do thoil.",
+      "empty_source": "Roghnaigh sprioc-aonán uimhriúil.",
+      "no_bounds_specified": "Sonraigh le do thoil ceangal amháin ar a laghad (íosluach nó uasluach nó eintiteas).",
+      "min_greater_than_max": "Ní féidir leis an íosluach a bheith níos mó ná an t-uasluach."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Cumraigh Range Helper",
+        "description": "Coigeartaigh sprioc-aonán, teorainneacha, modh meaitseála, hysteresis, nó deilbhíní saincheaptha.",
+        "data": {
+          "source_entity": "Aonán Sprice Uimhriúil",
+          "match_mode": "Mód Meaitseála",
+          "min_value": "Íosteorainn (Luach Statach)",
+          "min_entity": "Íosteorainn (ón Aonán)",
+          "max_value": "Uasteorainn (Luach Statach)",
+          "max_entity": "Uasteorainn (ó Aonán)",
+          "inclusive": "Teorainneacha Uilechuimsitheacha (<= agus >=)",
+          "hysteresis": "Hysteresis / Maolán Torainn",
+          "device_class": "Aicme Gléas",
+          "active_icon": "Deilbhín Gníomhach (roghnach)",
+          "idle_icon": "Deilbhín Díomhaoin (roghnach)"
+        },
+        "data_description": {
+          "min_entity": "Roghnach: Nasc uimhir ionchuir nó braiteoir chun an teorainn íosta a choigeartú go dinimiciúil.",
+          "max_entity": "Roghnach: Nasc uimhir ionchuir nó braiteoir chun an uasteorainn a choigeartú go dinimiciúil."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Roghnaigh sprioc-aonán uimhriúil.",
+      "no_bounds_specified": "Sonraigh le do thoil ceangal amháin ar a laghad (íosluach nó uasluach nó eintiteas).",
+      "min_greater_than_max": "Ní féidir leis an íosluach a bheith níos mó ná an t-uasluach."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "Raon Laistigh (Mion <= Luach <= Uasmhéid)",
+        "outside": "Raon Lasmuigh (Luach < Íosmhéid nó Luach > Uasta)"
+      }
+    }
+  }
+}

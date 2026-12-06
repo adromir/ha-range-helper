@@ -1,0 +1,82 @@
+{
+  "title": "Range Helper",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Range Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Meitsje Range Helper",
+        "description": "Meitsje in binêre sensor dy't kontrolearret oft in numerike entiteit binnen of bûten in definiearre berik is, mei opsjonele hysteresis en dynamyske helpergrinzen.",
+        "data": {
+          "name": "Namme",
+          "source_entity": "Numerike doelentiteit",
+          "match_mode": "Wedstriidmodus",
+          "min_value": "Minimum limyt (statyske wearde)",
+          "min_entity": "Minimum limyt (fan entiteit)",
+          "max_value": "Maksimum limyt (statyske wearde)",
+          "max_entity": "Maksimum limyt (fan entiteit)",
+          "inclusive": "Ynklusive grinzen (<= en >=)",
+          "hysteresis": "Hysteresis / Noise Buffer",
+          "device_class": "Apparaatklasse",
+          "active_icon": "Aktyf ikoan (opsjoneel)",
+          "idle_icon": "Idle-ikoan (opsjoneel)"
+        },
+        "data_description": {
+          "source_entity": "Selektearje in numerike sensor (bgl. temperatuer, fochtigens, macht, batterij, ferljochting) as input_number helper.",
+          "min_entity": "Opsjoneel: Keppelje in input_number of sensor om de minimale limyt dynamysk oan te passen.",
+          "max_entity": "Opsjoneel: Keppelje in input_number of sensor om de maksimale limyt dynamysk oan te passen.",
+          "hysteresis": "Deadbânbuffer tafoege oan grinzen om stuiterjen te foarkommen as wearden tichtby grinzen hingje."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Jou in namme op.",
+      "empty_source": "Selektearje asjebleaft in numerike doel-entiteit.",
+      "no_bounds_specified": "Spesifisearje asjebleaft op syn minst ien bûn (minimum of maksimum wearde of entiteit).",
+      "min_greater_than_max": "De minimale wearde kin net grutter wêze as de maksimale wearde."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Range Helper ynstelle",
+        "description": "Oanpasse doelentiteit, grinzen, wedstriidmodus, hysteresis, as oanpaste ikoanen.",
+        "data": {
+          "source_entity": "Numerike doelentiteit",
+          "match_mode": "Wedstriidmodus",
+          "min_value": "Minimum limyt (statyske wearde)",
+          "min_entity": "Minimum limyt (fan entiteit)",
+          "max_value": "Maksimum limyt (statyske wearde)",
+          "max_entity": "Maksimum limyt (fan entiteit)",
+          "inclusive": "Ynklusive grinzen (<= en >=)",
+          "hysteresis": "Hysteresis / Noise Buffer",
+          "device_class": "Apparaatklasse",
+          "active_icon": "Aktyf ikoan (opsjoneel)",
+          "idle_icon": "Idle-ikoan (opsjoneel)"
+        },
+        "data_description": {
+          "min_entity": "Opsjoneel: Keppelje in input_number of sensor om de minimale limyt dynamysk oan te passen.",
+          "max_entity": "Opsjoneel: Keppelje in input_number of sensor om de maksimale limyt dynamysk oan te passen."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Selektearje asjebleaft in numerike doel-entiteit.",
+      "no_bounds_specified": "Spesifisearje asjebleaft op syn minst ien bûn (minimum of maksimum wearde of entiteit).",
+      "min_greater_than_max": "De minimale wearde kin net grutter wêze as de maksimale wearde."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "Binnen berik (Min <= Wearde <= Max)",
+        "outside": "Bûtenberik (Wearde < Min of Wearde > Max)"
+      }
+    }
+  }
+}

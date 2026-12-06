@@ -1,0 +1,82 @@
+{
+  "title": "Range Helper",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Range Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Luo Range Helper",
+        "description": "Luo binäärinen anturi, joka tarkistaa, onko numeerinen kokonaisuus määritetyn alueen sisällä vai ulkopuolella, valinnaisella hystereesillä ja dynaamisilla apurajoilla.",
+        "data": {
+          "name": "Nimi",
+          "source_entity": "Numeerinen kohdeentiteetti",
+          "match_mode": "Match Mode",
+          "min_value": "Minimiraja (staattinen arvo)",
+          "min_entity": "Minimiraja (entiteetiltä)",
+          "max_value": "Suurin raja (staattinen arvo)",
+          "max_entity": "Suurin raja (entiteetiltä)",
+          "inclusive": "Sisältää rajat (<= ja >=)",
+          "hysteresis": "Hysteresis / Noise Buffer",
+          "device_class": "Laiteluokka",
+          "active_icon": "Aktiivinen kuvake (valinnainen)",
+          "idle_icon": "Idle-kuvake (valinnainen)"
+        },
+        "data_description": {
+          "source_entity": "Valitse numeerinen anturi (esim. lämpötila, kosteus, teho, akku, valaistus) tai input_number-apu.",
+          "min_entity": "Valinnainen: linkitä input_number tai anturi säätääksesi vähimmäisrajaa dynaamisesti.",
+          "max_entity": "Valinnainen: linkitä input_number tai anturi säätääksesi enimmäisrajaa dynaamisesti.",
+          "hysteresis": "Deadband-puskuri lisätty rajoihin estämään pomppiminen, kun arvot leijuvat lähellä rajoja."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Anna nimi.",
+      "empty_source": "Valitse numeerinen kohdekokonaisuus.",
+      "no_bounds_specified": "Määritä vähintään yksi raja (minimi- tai enimmäisarvo tai entiteetti).",
+      "min_greater_than_max": "Minimiarvo ei voi olla suurempi kuin enimmäisarvo."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Määritä Range Helper",
+        "description": "Säädä kohdekokonaisuutta, rajoja, sovitustilaa, hystereesiä tai mukautettuja kuvakkeita.",
+        "data": {
+          "source_entity": "Numeerinen kohdeentiteetti",
+          "match_mode": "Match Mode",
+          "min_value": "Minimiraja (staattinen arvo)",
+          "min_entity": "Minimiraja (entiteetiltä)",
+          "max_value": "Suurin raja (staattinen arvo)",
+          "max_entity": "Suurin raja (entiteetiltä)",
+          "inclusive": "Sisältää rajat (<= ja >=)",
+          "hysteresis": "Hysteresis / Noise Buffer",
+          "device_class": "Laiteluokka",
+          "active_icon": "Aktiivinen kuvake (valinnainen)",
+          "idle_icon": "Idle-kuvake (valinnainen)"
+        },
+        "data_description": {
+          "min_entity": "Valinnainen: linkitä input_number tai anturi säätääksesi vähimmäisrajaa dynaamisesti.",
+          "max_entity": "Valinnainen: linkitä input_number tai anturi säätääksesi enimmäisrajaa dynaamisesti."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Valitse numeerinen kohdekokonaisuus.",
+      "no_bounds_specified": "Määritä vähintään yksi raja (minimi- tai enimmäisarvo tai entiteetti).",
+      "min_greater_than_max": "Minimiarvo ei voi olla suurempi kuin enimmäisarvo."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "Alueen sisällä (min <= arvo <= maksimi)",
+        "outside": "Alueen ulkopuolella (arvo < min tai arvo > maksimi)"
+      }
+    }
+  }
+}

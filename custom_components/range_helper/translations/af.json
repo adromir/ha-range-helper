@@ -1,0 +1,82 @@
+{
+  "title": "Range Helper",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Range Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Skep Range Helper",
+        "description": "Skep 'n binêre sensor wat kontroleer of 'n numeriese entiteit binne of buite 'n gedefinieerde reeks is, met opsionele histerese en dinamiese helpergrense.",
+        "data": {
+          "name": "Naam",
+          "source_entity": "Numeriese teiken-entiteit",
+          "match_mode": "Pasmodus",
+          "min_value": "Minimum limiet (statiese waarde)",
+          "min_entity": "Minimum limiet (van entiteit)",
+          "max_value": "Maksimum limiet (statiese waarde)",
+          "max_entity": "Maksimum limiet (van entiteit)",
+          "inclusive": "Inklusiewe grense (<= en >=)",
+          "hysteresis": "Histerese / Geraasbuffer",
+          "device_class": "Toestelklas",
+          "active_icon": "Aktiewe ikoon (opsioneel)",
+          "idle_icon": "Idle-ikoon (opsioneel)"
+        },
+        "data_description": {
+          "source_entity": "Kies 'n numeriese sensor (bv. temperatuur, humiditeit, krag, battery, beligting) of input_number helper.",
+          "min_entity": "Opsioneel: Koppel 'n invoernommer of sensor om die minimum limiet dinamies aan te pas.",
+          "max_entity": "Opsioneel: Koppel 'n invoernommer of sensor om die maksimum limiet dinamies aan te pas.",
+          "hysteresis": "Dooiebandbuffer word by grense gevoeg om te verhoed dat dit weerkaats wanneer waardes naby grense beweeg."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Verskaf asseblief 'n naam.",
+      "empty_source": "Kies asseblief 'n numeriese teiken-entiteit.",
+      "no_bounds_specified": "Spesifiseer asseblief ten minste een binding (minimum of maksimum waarde of entiteit).",
+      "min_greater_than_max": "Die minimum waarde kan nie groter as die maksimum waarde wees nie."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Stel Range Helper op",
+        "description": "Pas teikenentiteit, limiete, pasmodus, histerese of pasgemaakte ikone aan.",
+        "data": {
+          "source_entity": "Numeriese teiken-entiteit",
+          "match_mode": "Pasmodus",
+          "min_value": "Minimum limiet (statiese waarde)",
+          "min_entity": "Minimum limiet (van entiteit)",
+          "max_value": "Maksimum limiet (statiese waarde)",
+          "max_entity": "Maksimum limiet (van entiteit)",
+          "inclusive": "Inklusiewe grense (<= en >=)",
+          "hysteresis": "Histerese / Geraasbuffer",
+          "device_class": "Toestelklas",
+          "active_icon": "Aktiewe ikoon (opsioneel)",
+          "idle_icon": "Idle-ikoon (opsioneel)"
+        },
+        "data_description": {
+          "min_entity": "Opsioneel: Koppel 'n invoernommer of sensor om die minimum limiet dinamies aan te pas.",
+          "max_entity": "Opsioneel: Koppel 'n invoernommer of sensor om die maksimum limiet dinamies aan te pas."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Kies asseblief 'n numeriese teiken-entiteit.",
+      "no_bounds_specified": "Spesifiseer asseblief ten minste een binding (minimum of maksimum waarde of entiteit).",
+      "min_greater_than_max": "Die minimum waarde kan nie groter as die maksimum waarde wees nie."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "Binne-reeks (Min <= Waarde <= Maks)",
+        "outside": "Buite Omvang (Waarde < Min of Waarde > Maks)"
+      }
+    }
+  }
+}

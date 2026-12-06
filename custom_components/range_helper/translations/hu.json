@@ -1,0 +1,82 @@
+{
+  "title": "Range Helper",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Range Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hozzon létre Range Helpert",
+        "description": "Hozzon létre egy bináris érzékelőt, amely ellenőrzi, hogy egy numerikus entitás egy meghatározott tartományon belül vagy kívül van-e, opcionális hiszterézissel és dinamikus segítő korlátokkal.",
+        "data": {
+          "name": "Név",
+          "source_entity": "Numerikus cél entitás",
+          "match_mode": "Match Mode",
+          "min_value": "Minimális határ (statikus érték)",
+          "min_entity": "Minimális korlát (az entitástól)",
+          "max_value": "Maximális határ (statikus érték)",
+          "max_entity": "Maximális korlát (az entitástól)",
+          "inclusive": "Befogadó határok (<= és >=)",
+          "hysteresis": "Hiszterézis / Zajpuffer",
+          "device_class": "Eszköz osztály",
+          "active_icon": "Aktív ikon (opcionális)",
+          "idle_icon": "Üresjárat ikon (opcionális)"
+        },
+        "data_description": {
+          "source_entity": "Válasszon ki egy numerikus érzékelőt (pl. hőmérséklet, páratartalom, teljesítmény, akkumulátor, megvilágítás) vagy bemeneti_szám segítőt.",
+          "min_entity": "Nem kötelező: Kapcsolja össze a bemeneti_számot vagy az érzékelőt a minimális határérték dinamikus beállításához.",
+          "max_entity": "Nem kötelező: Kapcsolja össze a bemeneti_számot vagy az érzékelőt a maximális korlát dinamikus beállításához.",
+          "hysteresis": "Holtsávú puffer hozzáadva a határokhoz, hogy megakadályozza a visszapattanást, amikor az értékek a határok közelében lebegnek."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Kérjük, adjon meg egy nevet.",
+      "empty_source": "Kérjük, válasszon egy numerikus cél entitást.",
+      "no_bounds_specified": "Adjon meg legalább egy korlátot (minimális vagy maximális értéket vagy entitást).",
+      "min_greater_than_max": "A minimális érték nem lehet nagyobb, mint a maximális érték."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "A Range Helper konfigurálása",
+        "description": "Állítsa be a cél entitást, a korlátokat, az egyezési módot, a hiszterézist vagy az egyéni ikonokat.",
+        "data": {
+          "source_entity": "Numerikus cél entitás",
+          "match_mode": "Match Mode",
+          "min_value": "Minimális határ (statikus érték)",
+          "min_entity": "Minimális korlát (az entitástól)",
+          "max_value": "Maximális határ (statikus érték)",
+          "max_entity": "Maximális korlát (az entitástól)",
+          "inclusive": "Befogadó határok (<= és >=)",
+          "hysteresis": "Hiszterézis / Zajpuffer",
+          "device_class": "Eszköz osztály",
+          "active_icon": "Aktív ikon (opcionális)",
+          "idle_icon": "Üresjárat ikon (opcionális)"
+        },
+        "data_description": {
+          "min_entity": "Nem kötelező: Kapcsolja össze a bemeneti_számot vagy az érzékelőt a minimális határérték dinamikus beállításához.",
+          "max_entity": "Nem kötelező: Kapcsolja össze a bemeneti_számot vagy az érzékelőt a maximális korlát dinamikus beállításához."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Kérjük, válasszon egy numerikus cél entitást.",
+      "no_bounds_specified": "Adjon meg legalább egy korlátot (minimális vagy maximális értéket vagy entitást).",
+      "min_greater_than_max": "A minimális érték nem lehet nagyobb, mint a maximális érték."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "Tartományon belül (min. <= érték <= max.)",
+        "outside": "Tartományon kívül (Érték < Min vagy Érték > Max)"
+      }
+    }
+  }
+}

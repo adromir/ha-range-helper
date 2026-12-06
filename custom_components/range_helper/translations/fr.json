@@ -1,0 +1,82 @@
+{
+  "title": "Assistant de portée",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Assistant de portée"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Créer un assistant de plage",
+        "description": "Créez un capteur binaire qui vérifie si une entité numérique se trouve à l'intérieur ou à l'extérieur d'une plage définie, avec une hystérésis facultative et des limites d'assistance dynamiques.",
+        "data": {
+          "name": "Nom",
+          "source_entity": "Entité cible numérique",
+          "match_mode": "Mode Match",
+          "min_value": "Limite minimale (valeur statique)",
+          "min_entity": "Limite minimale (de l'entité)",
+          "max_value": "Limite maximale (valeur statique)",
+          "max_entity": "Limite maximale (de l'entité)",
+          "inclusive": "Limites inclusives (<= et >=)",
+          "hysteresis": "Hystérésis/tampon de bruit",
+          "device_class": "Classe d'appareil",
+          "active_icon": "Icône active (facultatif)",
+          "idle_icon": "Icône de veille (facultatif)"
+        },
+        "data_description": {
+          "source_entity": "Sélectionnez un capteur numérique (par exemple, température, humidité, alimentation, batterie, éclairement) ou un assistant input_number.",
+          "min_entity": "Facultatif : associez un numéro d'entrée ou un capteur pour ajuster la limite minimale de manière dynamique.",
+          "max_entity": "Facultatif : associez un numéro d'entrée ou un capteur pour ajuster la limite maximale de manière dynamique.",
+          "hysteresis": "Tampon de zone morte ajouté aux limites pour empêcher le rebond lorsque les valeurs se rapprochent des limites."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Veuillez fournir un nom.",
+      "empty_source": "Veuillez sélectionner une entité cible numérique.",
+      "no_bounds_specified": "Veuillez spécifier au moins une limite (valeur ou entité minimale ou maximale).",
+      "min_greater_than_max": "La valeur minimale ne peut pas être supérieure à la valeur maximale."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configurer l'assistant de plage",
+        "description": "Ajustez l'entité cible, les limites, le mode de correspondance, l'hystérésis ou les icônes personnalisées.",
+        "data": {
+          "source_entity": "Entité cible numérique",
+          "match_mode": "Mode Match",
+          "min_value": "Limite minimale (valeur statique)",
+          "min_entity": "Limite minimale (de l'entité)",
+          "max_value": "Limite maximale (valeur statique)",
+          "max_entity": "Limite maximale (de l'entité)",
+          "inclusive": "Limites inclusives (<= et >=)",
+          "hysteresis": "Hystérésis/tampon de bruit",
+          "device_class": "Classe d'appareil",
+          "active_icon": "Icône active (facultatif)",
+          "idle_icon": "Icône de veille (facultatif)"
+        },
+        "data_description": {
+          "min_entity": "Facultatif : associez un numéro d'entrée ou un capteur pour ajuster la limite minimale de manière dynamique.",
+          "max_entity": "Facultatif : associez un numéro d'entrée ou un capteur pour ajuster la limite maximale de manière dynamique."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Veuillez sélectionner une entité cible numérique.",
+      "no_bounds_specified": "Veuillez spécifier au moins une limite (valeur ou entité minimale ou maximale).",
+      "min_greater_than_max": "La valeur minimale ne peut pas être supérieure à la valeur maximale."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "À l'intérieur de la plage (Min <= Valeur <= Max)",
+        "outside": "Hors plage (Valeur < Min ou Valeur > Max)"
+      }
+    }
+  }
+}

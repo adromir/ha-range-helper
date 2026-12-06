@@ -1,0 +1,82 @@
+{
+  "title": "Range Helper",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Range Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Vytvoriť pomocníka rozsahu",
+        "description": "Vytvorte binárny senzor, ktorý kontroluje, či sa číselná entita nachádza v definovanom rozsahu alebo mimo neho, s voliteľnou hysteréziou a dynamickými pomocnými hranicami.",
+        "data": {
+          "name": "Meno",
+          "source_entity": "Číselná cieľová entita",
+          "match_mode": "Režim zápasu",
+          "min_value": "Minimálny limit (statická hodnota)",
+          "min_entity": "Minimálny limit (od entity)",
+          "max_value": "Maximálny limit (statická hodnota)",
+          "max_entity": "Maximálny limit (od entity)",
+          "inclusive": "Inkluzívne hranice (<= a >=)",
+          "hysteresis": "Hysterézia / Noise Buffer",
+          "device_class": "Trieda zariadenia",
+          "active_icon": "Aktívna ikona (voliteľné)",
+          "idle_icon": "Ikona nečinnosti (voliteľné)"
+        },
+        "data_description": {
+          "source_entity": "Vyberte číselný senzor (napr. teplota, vlhkosť, napájanie, batéria, osvetlenie) alebo pomocníka input_number.",
+          "min_entity": "Voliteľné: Prepojte vstupné číslo alebo senzor, aby ste dynamicky upravili minimálny limit.",
+          "max_entity": "Voliteľné: Prepojte vstupné číslo alebo senzor na dynamické nastavenie maximálneho limitu.",
+          "hysteresis": "Vyrovnávacia pamäť mŕtveho pásma pridaná k hraniciam, aby sa zabránilo poskakovaniu, keď sa hodnoty pohybujú blízko limitov."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Zadajte meno.",
+      "empty_source": "Vyberte číselnú cieľovú entitu.",
+      "no_bounds_specified": "Zadajte aspoň jednu hranicu (minimálnu alebo maximálnu hodnotu alebo entitu).",
+      "min_greater_than_max": "Minimálna hodnota nemôže byť väčšia ako maximálna hodnota."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfigurácia pomocníka rozsahu",
+        "description": "Upravte cieľovú entitu, limity, režim zhody, hysterézu alebo vlastné ikony.",
+        "data": {
+          "source_entity": "Číselná cieľová entita",
+          "match_mode": "Režim zápasu",
+          "min_value": "Minimálny limit (statická hodnota)",
+          "min_entity": "Minimálny limit (od entity)",
+          "max_value": "Maximálny limit (statická hodnota)",
+          "max_entity": "Maximálny limit (od entity)",
+          "inclusive": "Inkluzívne hranice (<= a >=)",
+          "hysteresis": "Hysterézia / Noise Buffer",
+          "device_class": "Trieda zariadenia",
+          "active_icon": "Aktívna ikona (voliteľné)",
+          "idle_icon": "Ikona nečinnosti (voliteľné)"
+        },
+        "data_description": {
+          "min_entity": "Voliteľné: Prepojte vstupné číslo alebo senzor, aby ste dynamicky upravili minimálny limit.",
+          "max_entity": "Voliteľné: Prepojte vstupné číslo alebo senzor na dynamické nastavenie maximálneho limitu."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Vyberte číselnú cieľovú entitu.",
+      "no_bounds_specified": "Zadajte aspoň jednu hranicu (minimálnu alebo maximálnu hodnotu alebo entitu).",
+      "min_greater_than_max": "Minimálna hodnota nemôže byť väčšia ako maximálna hodnota."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "Vnútorný rozsah (min <= Hodnota <= Max)",
+        "outside": "Mimo rozsahu (hodnota < min. alebo hodnota > max.)"
+      }
+    }
+  }
+}

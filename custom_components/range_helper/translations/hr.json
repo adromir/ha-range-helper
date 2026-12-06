@@ -1,0 +1,82 @@
+{
+  "title": "Range Helper",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Range Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Stvorite Range Helper",
+        "description": "Napravite binarni senzor koji provjerava nalazi li se numerički entitet unutar ili izvan definiranog raspona, s izbornom histerezom i dinamičkim pomoćnim granicama.",
+        "data": {
+          "name": "Ime",
+          "source_entity": "Numerički ciljni entitet",
+          "match_mode": "Način podudaranja",
+          "min_value": "Minimalno ograničenje (statička vrijednost)",
+          "min_entity": "Minimalno ograničenje (od entiteta)",
+          "max_value": "Maksimalno ograničenje (statička vrijednost)",
+          "max_entity": "Maksimalno ograničenje (od entiteta)",
+          "inclusive": "Uključive granice (<= i >=)",
+          "hysteresis": "Histereza / međuspremnik buke",
+          "device_class": "Klasa uređaja",
+          "active_icon": "Aktivna ikona (izborno)",
+          "idle_icon": "Ikona mirovanja (neobavezno)"
+        },
+        "data_description": {
+          "source_entity": "Odaberite numerički senzor (npr. temperatura, vlažnost, napajanje, baterija, osvjetljenje) ili input_number pomoćnik.",
+          "min_entity": "Izborno: Povežite input_number ili senzor za dinamičko podešavanje minimalnog ograničenja.",
+          "max_entity": "Izborno: Povežite input_number ili senzor za dinamičko podešavanje maksimalnog ograničenja.",
+          "hysteresis": "Međuspremnik mrtvog pojasa dodan je granicama kako bi se spriječilo odskakanje kada vrijednosti lebde blizu ograničenja."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Navedite ime.",
+      "empty_source": "Odaberite numerički ciljni entitet.",
+      "no_bounds_specified": "Navedite barem jednu granicu (minimalna ili maksimalna vrijednost ili entitet).",
+      "min_greater_than_max": "Minimalna vrijednost ne može biti veća od maksimalne vrijednosti."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfigurirajte Range Helper",
+        "description": "Prilagodite ciljni entitet, ograničenja, način podudaranja, histerezu ili prilagođene ikone.",
+        "data": {
+          "source_entity": "Numerički ciljni entitet",
+          "match_mode": "Način podudaranja",
+          "min_value": "Minimalno ograničenje (statička vrijednost)",
+          "min_entity": "Minimalno ograničenje (od entiteta)",
+          "max_value": "Maksimalno ograničenje (statička vrijednost)",
+          "max_entity": "Maksimalno ograničenje (od entiteta)",
+          "inclusive": "Uključive granice (<= i >=)",
+          "hysteresis": "Histereza / međuspremnik buke",
+          "device_class": "Klasa uređaja",
+          "active_icon": "Aktivna ikona (izborno)",
+          "idle_icon": "Ikona mirovanja (neobavezno)"
+        },
+        "data_description": {
+          "min_entity": "Izborno: Povežite input_number ili senzor za dinamičko podešavanje minimalnog ograničenja.",
+          "max_entity": "Izborno: Povežite input_number ili senzor za dinamičko podešavanje maksimalnog ograničenja."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Odaberite numerički ciljni entitet.",
+      "no_bounds_specified": "Navedite barem jednu granicu (minimalna ili maksimalna vrijednost ili entitet).",
+      "min_greater_than_max": "Minimalna vrijednost ne može biti veća od maksimalne vrijednosti."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "Unutarnji raspon (min. <= vrijednost <= maks.)",
+        "outside": "Izvan raspona (vrijednost < min ili vrijednost > maks.)"
+      }
+    }
+  }
+}

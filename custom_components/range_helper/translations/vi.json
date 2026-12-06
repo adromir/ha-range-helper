@@ -1,0 +1,82 @@
+{
+  "title": "Trình trợ giúp phạm vi",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Trình trợ giúp phạm vi"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tạo Trình trợ giúp phạm vi",
+        "description": "Tạo cảm biến nhị phân để kiểm tra xem một thực thể số nằm trong hay ngoài phạm vi xác định, với độ trễ tùy chọn và giới hạn trợ giúp động.",
+        "data": {
+          "name": "Tên",
+          "source_entity": "Thực thể mục tiêu bằng số",
+          "match_mode": "Chế độ trận đấu",
+          "min_value": "Giới hạn tối thiểu (Giá trị tĩnh)",
+          "min_entity": "Giới hạn tối thiểu (từ Thực thể)",
+          "max_value": "Giới hạn tối đa (Giá trị tĩnh)",
+          "max_entity": "Giới hạn tối đa (từ Thực thể)",
+          "inclusive": "Giới hạn bao gồm (<= và >=)",
+          "hysteresis": "Độ trễ / Bộ đệm tiếng ồn",
+          "device_class": "Lớp thiết bị",
+          "active_icon": "Biểu tượng hoạt động (tùy chọn)",
+          "idle_icon": "Biểu tượng nhàn rỗi (tùy chọn)"
+        },
+        "data_description": {
+          "source_entity": "Chọn một cảm biến số (ví dụ: nhiệt độ, độ ẩm, nguồn điện, pin, độ sáng) hoặc trình trợ giúp input_number.",
+          "min_entity": "Tùy chọn: Liên kết input_number hoặc cảm biến để điều chỉnh giới hạn tối thiểu một cách linh hoạt.",
+          "max_entity": "Tùy chọn: Liên kết input_number hoặc cảm biến để điều chỉnh giới hạn tối đa một cách linh hoạt.",
+          "hysteresis": "Bộ đệm dải chết được thêm vào giới hạn để tránh nảy khi các giá trị di chuyển gần giới hạn."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Vui lòng cung cấp tên.",
+      "empty_source": "Vui lòng chọn một thực thể mục tiêu bằng số.",
+      "no_bounds_specified": "Vui lòng chỉ định ít nhất một giới hạn (giá trị hoặc thực thể tối thiểu hoặc tối đa).",
+      "min_greater_than_max": "Giá trị tối thiểu không thể lớn hơn giá trị tối đa."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Định cấu hình Trình trợ giúp phạm vi",
+        "description": "Điều chỉnh thực thể mục tiêu, giới hạn, chế độ khớp, độ trễ hoặc biểu tượng tùy chỉnh.",
+        "data": {
+          "source_entity": "Thực thể mục tiêu bằng số",
+          "match_mode": "Chế độ trận đấu",
+          "min_value": "Giới hạn tối thiểu (Giá trị tĩnh)",
+          "min_entity": "Giới hạn tối thiểu (từ Thực thể)",
+          "max_value": "Giới hạn tối đa (Giá trị tĩnh)",
+          "max_entity": "Giới hạn tối đa (từ Thực thể)",
+          "inclusive": "Giới hạn bao gồm (<= và >=)",
+          "hysteresis": "Độ trễ / Bộ đệm tiếng ồn",
+          "device_class": "Lớp thiết bị",
+          "active_icon": "Biểu tượng hoạt động (tùy chọn)",
+          "idle_icon": "Biểu tượng nhàn rỗi (tùy chọn)"
+        },
+        "data_description": {
+          "min_entity": "Tùy chọn: Liên kết input_number hoặc cảm biến để điều chỉnh giới hạn tối thiểu một cách linh hoạt.",
+          "max_entity": "Tùy chọn: Liên kết input_number hoặc cảm biến để điều chỉnh giới hạn tối đa một cách linh hoạt."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Vui lòng chọn một thực thể mục tiêu bằng số.",
+      "no_bounds_specified": "Vui lòng chỉ định ít nhất một giới hạn (giá trị hoặc thực thể tối thiểu hoặc tối đa).",
+      "min_greater_than_max": "Giá trị tối thiểu không thể lớn hơn giá trị tối đa."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "Phạm vi bên trong (Tối thiểu <= Giá trị <= Tối đa)",
+        "outside": "Phạm vi bên ngoài (Giá trị < Tối thiểu hoặc Giá trị > Tối đa)"
+      }
+    }
+  }
+}

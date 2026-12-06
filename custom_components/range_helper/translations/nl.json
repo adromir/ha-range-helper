@@ -1,0 +1,82 @@
+{
+  "title": "Bereikhulp",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "Bereikhulp"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Bereikhulp maken",
+        "description": "Creëer een binaire sensor die controleert of een numerieke entiteit zich binnen of buiten een gedefinieerd bereik bevindt, met optionele hysteresis en dynamische helpergrenzen.",
+        "data": {
+          "name": "Naam",
+          "source_entity": "Numerieke doelentiteit",
+          "match_mode": "Match-modus",
+          "min_value": "Minimumlimiet (statische waarde)",
+          "min_entity": "Minimumlimiet (van entiteit)",
+          "max_value": "Maximale limiet (statische waarde)",
+          "max_entity": "Maximumlimiet (van entiteit)",
+          "inclusive": "Inclusieve grenzen (<= en >=)",
+          "hysteresis": "Hysteresis / Ruisbuffer",
+          "device_class": "Apparaatklasse",
+          "active_icon": "Actief pictogram (optioneel)",
+          "idle_icon": "Inactief-pictogram (optioneel)"
+        },
+        "data_description": {
+          "source_entity": "Selecteer een numerieke sensor (bijvoorbeeld temperatuur, vochtigheid, vermogen, batterij, verlichtingssterkte) of input_number-helper.",
+          "min_entity": "Optioneel: Koppel een input_number of sensor om de minimumlimiet dynamisch aan te passen.",
+          "max_entity": "Optioneel: Koppel een input_number of sensor om de maximumlimiet dynamisch aan te passen.",
+          "hysteresis": "Dodebandbuffer toegevoegd aan de grenzen om stuiteren te voorkomen wanneer waarden in de buurt van de limieten komen."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Geef een naam op.",
+      "empty_source": "Selecteer een numerieke doelentiteit.",
+      "no_bounds_specified": "Geef ten minste één grens op (minimum- of maximumwaarde of entiteit).",
+      "min_greater_than_max": "De minimumwaarde kan niet groter zijn dan de maximumwaarde."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configureer bereikhelper",
+        "description": "Pas de doelentiteit, limieten, matchmodus, hysteresis of aangepaste pictogrammen aan.",
+        "data": {
+          "source_entity": "Numerieke doelentiteit",
+          "match_mode": "Match-modus",
+          "min_value": "Minimumlimiet (statische waarde)",
+          "min_entity": "Minimumlimiet (van entiteit)",
+          "max_value": "Maximale limiet (statische waarde)",
+          "max_entity": "Maximumlimiet (van entiteit)",
+          "inclusive": "Inclusieve grenzen (<= en >=)",
+          "hysteresis": "Hysteresis / Ruisbuffer",
+          "device_class": "Apparaatklasse",
+          "active_icon": "Actief pictogram (optioneel)",
+          "idle_icon": "Inactief-pictogram (optioneel)"
+        },
+        "data_description": {
+          "min_entity": "Optioneel: Koppel een input_number of sensor om de minimumlimiet dynamisch aan te passen.",
+          "max_entity": "Optioneel: Koppel een input_number of sensor om de maximumlimiet dynamisch aan te passen."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Selecteer een numerieke doelentiteit.",
+      "no_bounds_specified": "Geef ten minste één grens op (minimum- of maximumwaarde of entiteit).",
+      "min_greater_than_max": "De minimumwaarde kan niet groter zijn dan de maximumwaarde."
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "Binnen bereik (Min <= Waarde <= Max)",
+        "outside": "Buiten bereik (waarde < Min of waarde > Max)"
+      }
+    }
+  }
+}

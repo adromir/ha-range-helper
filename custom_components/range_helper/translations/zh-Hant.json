@@ -1,0 +1,82 @@
+{
+  "title": "範圍助手",
+  "entity": {
+    "binary_sensor": {
+      "range_helper": {
+        "name": "範圍助手"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "創建範圍助手",
+        "description": "建立一個二進位感測器，用於檢查數位實體是否在定義的範圍之內或之外，並具有可選的滯後和動態輔助界限。",
+        "data": {
+          "name": "名稱",
+          "source_entity": "數位目標實體",
+          "match_mode": "比賽模式",
+          "min_value": "最低限額（靜態值）",
+          "min_entity": "最低限額（來自實體）",
+          "max_value": "最大限制（靜態值）",
+          "max_entity": "最大限制（來自實體）",
+          "inclusive": "包含邊界（<= 和 >=）",
+          "hysteresis": "遲滯/噪音緩衝器",
+          "device_class": "設備類別",
+          "active_icon": "活動圖示（可選）",
+          "idle_icon": "空閒圖示（可選）"
+        },
+        "data_description": {
+          "source_entity": "選擇數位感測器（例如溫度、濕度、功率、電池、照度）或 input_number 幫助程式。",
+          "min_entity": "可選：連結 input_number 或感測器以動態調整最小限制。",
+          "max_entity": "可選：連結 input_number 或感測器以動態調整最大限制。",
+          "hysteresis": "加到邊界的死區緩衝區可防止當值懸停在極限附近時出現彈跳。"
+        }
+      }
+    },
+    "error": {
+      "empty_name": "請提供姓名。",
+      "empty_source": "請選擇一個數字目標實體。",
+      "no_bounds_specified": "請指定至少一個界限（最小值或最大值或實體）。",
+      "min_greater_than_max": "最小值不能大於最大值。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "配置範圍助手",
+        "description": "調整目標實體、限制、匹配模式、延遲或自訂圖示。",
+        "data": {
+          "source_entity": "數位目標實體",
+          "match_mode": "比賽模式",
+          "min_value": "最低限額（靜態值）",
+          "min_entity": "最低限額（來自實體）",
+          "max_value": "最大限制（靜態值）",
+          "max_entity": "最大限制（來自實體）",
+          "inclusive": "包含邊界（<= 和 >=）",
+          "hysteresis": "遲滯/噪音緩衝器",
+          "device_class": "設備類別",
+          "active_icon": "活動圖示（可選）",
+          "idle_icon": "空閒圖示（可選）"
+        },
+        "data_description": {
+          "min_entity": "可選：連結 input_number 或感測器以動態調整最小限制。",
+          "max_entity": "可選：連結 input_number 或感測器以動態調整最大限制。"
+        }
+      }
+    },
+    "error": {
+      "empty_source": "請選擇一個數字目標實體。",
+      "no_bounds_specified": "請指定至少一個界限（最小值或最大值或實體）。",
+      "min_greater_than_max": "最小值不能大於最大值。"
+    }
+  },
+  "selector": {
+    "match_mode": {
+      "options": {
+        "inside": "範圍內（最小值 <= 值 <= 最大值）",
+        "outside": "超出範圍（值 < 最小值或值 > 最大值）"
+      }
+    }
+  }
+}
